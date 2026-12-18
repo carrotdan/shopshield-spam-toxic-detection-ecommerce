@@ -1,0 +1,42 @@
+[
+  {
+    "raw": "  Hàng   đẹp\t\tgiao nhanh!!!!!!!!  ",
+    "expected": "Hàng đẹp giao nhanh!!!"
+  },
+  {
+    "raw": "Zalo​ 0901​234567",
+    "expected": "Zalo 0901234567"
+  },
+  {
+    "raw": "ＦＵＬＬＷＩＤＴＨ ｔｅｘｔ",
+    "expected": "FULLWIDTH text"
+  },
+  {
+    "raw": "dòng 1\r\ndòng 2",
+    "expected": "dòng 1 dòng 2"
+  },
+  {
+    "raw": "ngon quá.........",
+    "expected": "ngon quá..."
+  },
+  {
+    "raw": "??????? gì vậy",
+    "expected": "??? gì vậy"
+  },
+  {
+    "raw": "OK  ",
+    "expected": "OK"
+  },
+  {
+    "raw": "Đ.M shop",
+    "expected": "Đ.M shop"
+  },
+  {
+    "raw": "a‌b‍c",
+    "expected": "abc"
+  },
+  {
+    "raw": "Giá 50k nhé",
+    "expected": "Giá 50k nhé"
+  }
+]

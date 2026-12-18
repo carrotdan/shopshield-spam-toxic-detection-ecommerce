@@ -1,0 +1,124 @@
+# ============================================================
+# ShopShield AI — .gitignore
+# ============================================================
+
+# --- Chỉ dẫn agent (không commit) ---
+AGENTS.md
+QUESTIONS.md
+
+# --- Môi trường / env ---
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# --- Python / virtual environment ---
+.venv/
+venv/
+.env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+lib/
+lib64/
+sdist/
+var/
+wheels/
+share/
+python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+.cache
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pyright/
+
+# --- Node / frontend ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+dist/
+dist-ssr/
+*.local
+*.log
+
+# --- IDE / editor ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Model nặng (không commit) ---
+models/*
+!models/.gitkeep
+model_file/
+*.pt
+*.bin
+*.safetensors
+*.npz
+*.onnx
+*.pkl
+*.h5
+*.ckpt
+*.pth
+
+# --- Dữ liệu (không commit) ---
+data/*
+!data/.gitkeep
+*.csv
+dataset-prepare/dataset_unified/
+dataset-prepare/en_dataset/
+dataset-prepare/vi_dataset/
+dataset-prepare/model_result/
+dataset-prepare/*.pt
+dataset-prepare/*.bin
+dataset-prepare/*.safetensors
+dataset-prepare/*.npz
+dataset-prepare/*.onnx
+dataset-prepare/*.pkl
+dataset-prepare/*.h5
+dataset-prepare/*.ckpt
+dataset-prepare/*.pth
+
+# --- Tài liệu Word ---
+*.docx
+*.doc
+
+# --- Báo cáo tạo sinh (không commit) ---
+final_reports/
+reports/
+dataset-prepare/*.md
+dataset-prepare/*.json
+dataset-prepare/*.ipynb
+
+# --- Freebuff / tool cục bộ ---
+.freebuff/

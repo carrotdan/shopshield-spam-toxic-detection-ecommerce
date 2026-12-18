@@ -1,0 +1,93 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: shopshield
+      POSTGRES_PASSWORD: shopshield
+      POSTGRES_DB: shopshield
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopshield -d shopshield"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://shopshield:shopshield@db:5432/shopshield
+      MODEL_DIR: /models/current
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./models:/models:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://shopshield:shopshield@db:5432/shopshield
+      MODEL_DIR: /models/current
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./models:/models:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker-gpu:
+    profiles: ["gpu"]
+    build:
+      context: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://shopshield:shopshield@db:5432/shopshield
+      MODEL_DIR: /models/current
+      MODEL_DEVICE: auto
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./models:/models:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  web:
+    profiles: ["prod"]
+    build:
+      context: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  db_data:

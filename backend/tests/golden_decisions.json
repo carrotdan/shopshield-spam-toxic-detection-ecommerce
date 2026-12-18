@@ -1,0 +1,183 @@
+[
+  {
+    "id": 1,
+    "text": "Hang ok, giao nhanh",
+    "rating": 5,
+    "scores": {"toxic": 0.01, "spam": 0.02},
+    "expect": {"decision": "APPROVE", "labels": [], "layer": "l2_model"}
+  },
+  {
+    "id": 2,
+    "text": "😀😀",
+    "rating": 5,
+    "scores": null,
+    "expect": {"decision": "APPROVE", "labels": [], "layer": "l0_empty", "has_codes": ["empty_text"]}
+  },
+  {
+    "id": 3,
+    "text": "Hang ok, goi 0901234567",
+    "rating": 5,
+    "evidence": {"phone": true},
+    "scores": {"toxic": 0.02, "spam": 0.40},
+    "expect": {"decision": "REVIEW", "labels": ["spam"]}
+  },
+  {
+    "id": 4,
+    "text": "Hang ok, goi 0901234567",
+    "rating": 5,
+    "evidence": {"phone": true},
+    "scores": {"toxic": 0.02, "spam": 0.88},
+    "expect": {"decision": "HIDE", "labels": ["spam"]}
+  },
+  {
+    "id": 5,
+    "text": "Hang ok, goi 0901234567",
+    "rating": 5,
+    "evidence": {"phone": false, "whitelisted_contact": true},
+    "scores": {"toxic": 0.02, "spam": 0.50},
+    "expect": {"decision": "APPROVE", "labels": []}
+  },
+  {
+    "id": 6,
+    "text": "Do ngu that",
+    "rating": 5,
+    "scores": {"toxic": 0.97, "spam": 0.05},
+    "expect": {"decision": "HIDE", "labels": ["toxic"]}
+  },
+  {
+    "id": 7,
+    "text": "Do ngu that",
+    "rating": 1,
+    "scores": {"toxic": 0.97, "spam": 0.05},
+    "expect": {"decision": "REVIEW", "labels": ["toxic"], "has_codes": ["low_rating_guard"]}
+  },
+  {
+    "id": 8,
+    "text": "Do ngu that",
+    "rating": 1,
+    "scores": {"toxic": 0.995, "spam": 0.05},
+    "expect": {"decision": "HIDE", "labels": ["toxic"], "not_codes": ["low_rating_guard"]}
+  },
+  {
+    "id": 9,
+    "text": "Do ngu that",
+    "rating": 3,
+    "scores": {"toxic": 0.70, "spam": 0.05},
+    "expect": {"decision": "REVIEW", "labels": ["toxic"]}
+  },
+  {
+    "id": 10,
+    "text": "Mua ban tai day",
+    "rating": 5,
+    "scores": null,
+    "signals_pre": [
+      {
+        "layer": "l1_rules",
+        "code": "blacklist_hit",
+        "severity": "HIDE",
+        "label": "spam",
+        "detail": "tenant blacklist"
+      }
+    ],
+    "expect": {"decision": "HIDE", "labels": ["spam"], "layer": "l1_rules", "has_codes": ["blacklist_hit"]}
+  },
+  {
+    "id": 11,
+    "text": "Hang ok, giao nhanh",
+    "rating": 5,
+    "scores": null,
+    "signals_pre": [
+      {
+        "layer": "l1_memory",
+        "code": "moderator_override",
+        "severity": "APPROVE",
+        "label": null,
+        "detail": "override keep"
+      }
+    ],
+    "expect": {"decision": "APPROVE", "labels": [], "layer": "l1_memory", "has_codes": ["moderator_override"]}
+  },
+  {
+    "id": 12,
+    "text": "Gia tot lam moi nguoi oi",
+    "rating": 5,
+    "scores": {"toxic": 0.02, "spam": 0.40},
+    "signals_pre": [
+      {
+        "layer": "l1_5_dedup",
+        "code": "burst",
+        "severity": "REVIEW",
+        "label": "spam",
+        "detail": "4 items in 10m",
+        "meta": {"count": 4}
+      }
+    ],
+    "expect": {"decision": "REVIEW", "labels": ["spam"], "layer": "l1_5_dedup", "has_codes": ["burst"]}
+  },
+  {
+    "id": 13,
+    "text": "Gia tot lam moi nguoi oi",
+    "rating": 5,
+    "scores": {"toxic": 0.02, "spam": 0.65},
+    "signals_pre": [
+      {
+        "layer": "l1_5_dedup",
+        "code": "burst",
+        "severity": "REVIEW",
+        "label": "spam",
+        "detail": "4 items in 10m",
+        "meta": {"count": 4}
+      }
+    ],
+    "expect": {"decision": "HIDE", "labels": ["spam"], "has_codes": ["burst", "model_spam"]}
+  },
+  {
+    "id": 14,
+    "text": "Gia tot lam moi nguoi oi",
+    "rating": 5,
+    "scores": {"toxic": 0.02, "spam": 0.05},
+    "signals_pre": [
+      {
+        "layer": "l1_5_dedup",
+        "code": "near_dup",
+        "severity": "REVIEW",
+        "label": "spam",
+        "detail": "hamming 2",
+        "meta": {"neighbor_source": "moderator_confirmed"}
+      }
+    ],
+    "expect": {"decision": "HIDE", "labels": ["spam"], "has_codes": ["near_dup"]}
+  },
+  {
+    "id": 15,
+    "text": "Gia tot lam moi nguoi oi",
+    "rating": 5,
+    "policy": {"mode": "review_only"},
+    "scores": {"toxic": 0.02, "spam": 0.99},
+    "expect": {"decision": "REVIEW", "labels": ["spam"], "has_codes": ["mode_review_only"]}
+  },
+  {
+    "id": 16,
+    "text": "Hang ok, goi 0901234567",
+    "rating": 5,
+    "evidence": {"phone": true},
+    "scores": null,
+    "expect": {"decision": "REVIEW", "labels": ["spam"], "has_codes": ["degraded_no_model"]}
+  },
+  {
+    "id": 17,
+    "text": "Dep lam",
+    "rating": 5,
+    "evidence": {"lexicon_soft": true},
+    "scores": {"toxic": 0.35, "spam": 0.05},
+    "expect": {"decision": "REVIEW", "labels": ["toxic"]}
+  },
+  {
+    "id": 18,
+    "text": "Dep lam",
+    "rating": 1,
+    "evidence": {"lexicon_soft": true},
+    "scores": {"toxic": 0.35, "spam": 0.05},
+    "expect": {"decision": "REVIEW", "labels": ["toxic"], "not_codes": ["low_rating_guard"]}
+  }
+]

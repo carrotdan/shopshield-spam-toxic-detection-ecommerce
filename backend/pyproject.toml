@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopshield"
+version = "0.1.0"
+description = "Multi-tenant moderation service for Vietnamese e-commerce reviews"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.1",
+  "alembic>=1.13",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.2",
+  "pyjwt>=2.8",
+  "argon2-cffi>=23.1",
+  "cryptography>=42.0",
+  "httpx>=0.27",
+  "pyyaml>=6.0",
+  "beautifulsoup4>=4.12",
+  "numpy>=1.26",
+  "torch>=2.2",
+  "transformers>=4.40",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "respx>=0.21",
+  "ruff>=0.5",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["app/db/migrations/versions", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI dependency injection uses calls in defaults by design.
+extend-immutable-calls = [
+  "fastapi.Body",
+  "fastapi.Depends",
+  "fastapi.File",
+  "fastapi.Form",
+  "fastapi.Header",
+  "fastapi.Path",
+  "fastapi.Query",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# `require_roles(...)` is a dependency factory called in a default too.
+"app/deps.py" = ["B008"]
+"app/api/*.py" = ["B008"]

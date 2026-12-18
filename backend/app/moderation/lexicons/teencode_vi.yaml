@@ -1,0 +1,16 @@
+# Starter teencode map for Vietnamese social text (folded form -> expansion).
+# Whole-token matches only. Never map single letters. The owner may extend this file.
+ko: khong
+hok: khong
+dc: duoc
+vs: voi
+j: gi
+ntn: nhu the nao
+sdt: so dien thoai
+zl: zalo
+inb: inbox
+ib: inbox
+cmt: comment
+sp: san pham
+oke: ok
+bt: binh thuong

@@ -1,0 +1,11 @@
+# Starter soft toxic terms (folded form, whole-token match on norm_text).
+# Soft evidence only: these never decide alone (docs/03). A human extends this file.
+terms:
+  - dm
+  - dmm
+  - vcl
+  - vkl
+  - thang ngu
+  - con ngu
+  - do ngu
+  - oc cho
