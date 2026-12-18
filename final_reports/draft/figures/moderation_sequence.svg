@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="790" fill="#FFFFFF"/>
+<rect x="8" y="20" width="164" height="44" rx="7" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.3"/>
+<text x="90" y="39" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Store / channel</text>
+<path d="M 90,64 L 90,735" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="188" y="20" width="164" height="44" rx="7" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.3"/>
+<text x="270" y="39" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">API process</text>
+<path d="M 270,64 L 270,735" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="368" y="20" width="164" height="44" rx="7" fill="#EEF0FB" stroke="#5B6BB5" stroke-width="1.3"/>
+<text x="450" y="39" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">PostgreSQL</text>
+<path d="M 450,64 L 450,735" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="558" y="20" width="164" height="44" rx="7" fill="#FDF0F5" stroke="#B5568B" stroke-width="1.3"/>
+<text x="640" y="39" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Worker: poller + pipeline</text>
+<path d="M 640,64 L 640,735" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="768" y="20" width="164" height="44" rx="7" fill="#FDF0F5" stroke="#B5568B" stroke-width="1.3"/>
+<text x="850" y="39" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Worker: actions</text>
+<path d="M 850,64 L 850,735" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="953" y="20" width="164" height="44" rx="7" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.3"/>
+<text x="1035" y="39" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Dashboard / moderator</text>
+<path d="M 1035,64 L 1035,735" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="5 5"/>
+<path d="M 90,104 L 270,104" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="180.0" y="98" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">1a. POST /v1/events or /v1/events/batch (API key)</text>
+<path d="M 640,118 L 90,118" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="365" y="112" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">1b. poller fetches new reviews (WooCommerce REST)</text>
+<path d="M 270,146 L 450,146" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="360.0" y="141" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">INSERT event, status = queued; return 202</text>
+<path d="M 640,172 L 450,172" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="545.0" y="167" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">insert polled events (ON CONFLICT ignores duplicates)</text>
+<path d="M 640,202 L 450,202" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="545.0" y="197" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">claim batch: UPDATE ... FOR UPDATE SKIP LOCKED</text>
+<rect x="496" y="224" width="480" height="58" rx="7" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.2"/>
+<text x="506" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">L0 normalise → memory / exact cache → rules</text>
+<text x="506" y="262" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">→ near-duplicate + burst → InfoXLM batch → decide()</text>
+<text x="506" y="278" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#6B7280">Explanations only for REVIEW / HIDE (skipped if backlog &gt; 200)</text>
+<path d="M 640,312 L 450,312" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="545.0" y="307" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">one transaction: decision, event done + state, action / signature if HIDE</text>
+<path d="M 1035,350 L 270,350" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="652.5" y="345" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">2a. GET /v1/queue, /v1/events/{id} (JWT)</text>
+<path d="M 270,376 L 450,376" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="360.0" y="371" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">SELECT tenant-scoped rows (queue, decisions, feedback)</text>
+<path d="M 450,402 L 270,402" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="360" y="396" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">rows</text>
+<path d="M 270,426 L 1035,426" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="652" y="420" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">2b. items with scores, reasons, thresholds and explanation</text>
+<path d="M 850,464 L 450,464" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="650.0" y="459" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">3a. claim due action (status pending, next_attempt_at ≤ now)</text>
+<path d="M 850,496 L 90,496" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="470.0" y="490" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">3b. WooCommerce hide (status = hold) or restore (status = approved)</text>
+<path d="M 90,522 L 850,522" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="470" y="516" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">3c. adapter response: ok / retryable / permanent error</text>
+<path d="M 850,552 L 450,552" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="650.0" y="547" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">3d. action done; visibility hidden / visible on success</text>
+<path d="M 1035,590 L 270,590" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="652.5" y="585" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">4a. POST /v1/events/{id}/feedback (keep / hide / restore / confirm)</text>
+<path d="M 270,620 L 450,620" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="360.0" y="615" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">feedback row + override + review_state = resolved; new action if needed</text>
+<path d="M 450,646 L 270,646" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="360" y="640" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">committed</text>
+<path d="M 270,670 L 1035,670" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="652" y="664" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">4b. updated review state and visibility</text>
+<text x="40" y="748" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#6B7280">Only hide and restore change the store; nothing is deleted or edited. A moderator keep cancels a pending hide before it reaches the store.</text>
+<text x="40" y="765" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#6B7280">Poller, pipeline and actions run in the same worker process as five asynchronous loops; only the database is shared with the API.</text>
+</svg>

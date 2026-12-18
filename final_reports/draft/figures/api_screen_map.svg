@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="790" fill="#FFFFFF"/>
+<rect x="30" y="30" width="525" height="716" rx="8" fill="#F4FAF4" stroke="#4C9A5B" stroke-width="1.3"/>
+<text x="46" y="56" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">API process — 10 endpoint groups (FastAPI, /v1)</text>
+<text x="46" y="75" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">JWT for dashboard users; tenant API key for ingestion.</text>
+<rect x="46" y="94" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="112" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Health and authentication</text>
+<text x="58" y="129" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">/health · /v1/auth/login · /v1/auth/me</text>
+<text x="528" y="114" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">public / JWT</text>
+<rect x="46" y="157" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="175" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Ingestion</text>
+<text x="58" y="192" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">POST /v1/events · POST /v1/events/batch (≤ 100)</text>
+<text x="528" y="177" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">API key</text>
+<rect x="46" y="220" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="238" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Events and queue</text>
+<text x="58" y="255" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">GET /v1/events · /{id} · GET /v1/queue</text>
+<text x="528" y="240" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">JWT</text>
+<rect x="46" y="283" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="301" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Feedback</text>
+<text x="58" y="318" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">POST /v1/events/{id}/feedback · POST /v1/queue/bulk</text>
+<text x="528" y="303" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner / moderator</text>
+<rect x="46" y="346" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Statistics</text>
+<text x="58" y="381" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">GET /v1/stats/overview · GET /v1/stats/layers</text>
+<text x="528" y="366" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">JWT</text>
+<rect x="46" y="409" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="427" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Policy and rules</text>
+<text x="58" y="444" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">GET / PUT /v1/policy · /simulate · CRUD /v1/rules</text>
+<text x="528" y="429" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner; moderator read</text>
+<rect x="46" y="472" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Channels and keys</text>
+<text x="58" y="507" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">CRUD /v1/channels · /test · CRUD /v1/api-keys</text>
+<text x="528" y="492" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner</text>
+<rect x="46" y="535" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="553" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Users and tenants</text>
+<text x="58" y="570" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">CRUD /v1/users · GET / POST /v1/tenants</text>
+<text x="528" y="555" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner / admin</text>
+<rect x="46" y="598" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="616" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Audit and dry-run</text>
+<text x="58" y="633" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">POST /v1/audit · GET /{id} · GET /download · POST /v1/dry-run</text>
+<text x="528" y="618" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner / moderator</text>
+<rect x="46" y="661" width="493" height="53" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="58" y="679" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">System</text>
+<text x="58" y="696" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">GET /v1/system/model</text>
+<text x="528" y="681" font-family="Helvetica, Arial, sans-serif" font-size="9.6" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner / admin</text>
+<rect x="590" y="30" width="500" height="716" rx="8" fill="#F5F8FD" stroke="#4A7DBD" stroke-width="1.3"/>
+<text x="606" y="56" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Dashboard — 9 screens + login (React SPA)</text>
+<text x="606" y="75" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">Navigation is filtered by role; the API enforces the same permissions.</text>
+<rect x="606" y="94" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="112" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Login</text>
+<text x="618" y="129" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">email + password → JWT</text>
+<text x="1062" y="114" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">all users</text>
+<text x="1062" y="130" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/login</text>
+<rect x="606" y="157" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="175" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Overview</text>
+<text x="618" y="192" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">7-day cards, charts, alerts</text>
+<text x="1062" y="177" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, moderator</text>
+<text x="1062" y="193" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/</text>
+<rect x="606" y="220" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="238" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Review queue</text>
+<text x="618" y="255" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">needs-review + auto-hidden, detail drawer</text>
+<text x="1062" y="240" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, moderator</text>
+<text x="1062" y="256" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/queue</text>
+<rect x="606" y="283" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="301" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Decisions</text>
+<text x="618" y="318" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">filtered decision log, CSV export</text>
+<text x="1062" y="303" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, moderator</text>
+<text x="1062" y="319" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/events</text>
+<rect x="606" y="346" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Policy and rules</text>
+<text x="618" y="381" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">mode, thresholds, guards, rules, preview</text>
+<text x="1062" y="366" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner</text>
+<text x="1062" y="382" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/policy</text>
+<rect x="606" y="409" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="427" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Audit</text>
+<text x="618" y="444" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">CSV upload, progress, summary, download</text>
+<text x="1062" y="429" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, moderator</text>
+<text x="1062" y="445" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/audit</text>
+<rect x="606" y="472" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Playground</text>
+<text x="618" y="507" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">dry-run text with pipeline trace</text>
+<text x="1062" y="492" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, moderator</text>
+<text x="1062" y="508" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/playground</text>
+<rect x="606" y="535" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="553" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Integrations</text>
+<text x="618" y="570" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">channels, test button, API keys</text>
+<text x="1062" y="555" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner</text>
+<text x="1062" y="571" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/integrations</text>
+<rect x="606" y="598" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="616" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Team</text>
+<text x="618" y="633" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">users, add user, tenant creation</text>
+<text x="1062" y="618" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, admin</text>
+<text x="1062" y="634" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/team</text>
+<rect x="606" y="661" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
+<text x="618" y="679" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">System</text>
+<text x="618" y="696" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">model status, device, thresholds, queue</text>
+<text x="1062" y="681" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, admin</text>
+<text x="1062" y="697" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/system</text>
+<path d="M 555,388 L 590,388" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 590,412 L 555,412" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="572" y="378" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#6B7280">REST</text>
+<text x="572" y="428" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#6B7280">JSON</text>
+<text x="40" y="766" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#6B7280">The 12 router modules behind these 10 groups are: auth, events, queue, stats, policy, rules, channels, api_keys, users, tenants, audit and system.</text>
+</svg>

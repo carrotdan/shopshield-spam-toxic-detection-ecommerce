@@ -114,7 +114,6 @@ dataset-prepare/*.pth
 *.doc
 
 # --- Báo cáo tạo sinh (không commit) ---
-final_reports/
 reports/
 dataset-prepare/*.md
 dataset-prepare/*.json

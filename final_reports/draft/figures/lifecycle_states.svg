@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="880" fill="#FFFFFF"/>
+<rect x="30" y="24" width="1020" height="196" rx="8" fill="#F7FAF7" stroke="#7FB58B" stroke-width="1.2"/>
+<text x="44" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">A. Event processing state (events.status)</text>
+<rect x="70" y="66" width="170" height="62" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="82" y="89" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">queued</text>
+<text x="82" y="111" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">waiting in the queue</text>
+<rect x="360" y="66" width="190" height="62" rx="8" fill="#FFF7E6" stroke="#C98A1B" stroke-width="1.4"/>
+<text x="372" y="89" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">processing</text>
+<text x="372" y="111" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">locked by one worker</text>
+<rect x="690" y="66" width="170" height="62" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="702" y="89" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">done</text>
+<text x="702" y="111" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">decision persisted</text>
+<rect x="420" y="148" width="170" height="50" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="432" y="171" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">failed</text>
+<text x="432" y="193" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">attempts ≥ 3</text>
+<path d="M 240,97 L 360,97" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="243.1" y="77.5" width="113.7" height="15.5" fill="#FFFFFF"/>
+<text x="300" y="88" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">claim: attempts + 1</text>
+<path d="M 550,97 L 690,97" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="571.3" y="77.5" width="97.4" height="15.5" fill="#FFFFFF"/>
+<text x="620" y="88" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">persist succeeds</text>
+<path d="M 400,128 L 400,166 L 240,166 L 240,130" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="249.5" y="169.5" width="141.0" height="15.5" fill="#FFFFFF"/>
+<text x="320" y="180" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">failure and attempts &lt; 3</text>
+<path d="M 455,128 L 455,148" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="458.0" y="131.5" width="75.5" height="15.5" fill="#FFFFFF"/>
+<text x="458" y="142" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">attempts ≥ 3</text>
+<text x="70" y="208" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">An event left in processing for more than 2 minutes can be claimed again by any worker (FOR UPDATE SKIP LOCKED).</text>
+<rect x="30" y="238" width="1020" height="364" rx="8" fill="#FDF8F2" stroke="#D98E2B" stroke-width="1.2"/>
+<text x="44" y="262" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">B. Review state, visibility and moderator actions</text>
+<rect x="50" y="292" width="250" height="88" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="62" y="315" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">visible · review_state = pending</text>
+<text x="62" y="337" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">REVIEW, or HIDE before the external</text>
+<text x="62" y="354" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">action succeeds</text>
+<rect x="370" y="292" width="250" height="88" rx="8" fill="#EEF0FB" stroke="#5B6BB5" stroke-width="1.4"/>
+<text x="382" y="315" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">hidden · review_state = pending</text>
+<text x="382" y="337" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">auto-hidden on the store</text>
+<text x="382" y="354" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">waiting for confirm or restore</text>
+<rect x="720" y="292" width="280" height="88" rx="8" fill="#F5F7FA" stroke="#8C96A5" stroke-width="1.4"/>
+<text x="732" y="315" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">visible · review_state = none</text>
+<text x="732" y="337" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">APPROVE decision; no queue item</text>
+<text x="732" y="354" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">no external action</text>
+<rect x="50" y="480" width="250" height="76" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="62" y="503" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">visible · resolved</text>
+<text x="62" y="525" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">after keep, or after restore succeeds</text>
+<text x="62" y="542" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">override keep · signatures revoked</text>
+<rect x="370" y="480" width="250" height="76" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="382" y="503" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">hidden · resolved</text>
+<text x="382" y="525" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">after hide succeeds, or after confirm</text>
+<text x="382" y="542" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">restore or confirm still accepted</text>
+<path d="M 300,336 L 370,336" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="261.8" y="315.5" width="146.5" height="15.5" fill="#FFFFFF"/>
+<text x="335" y="326" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">auto-hide action succeeds</text>
+<path d="M 170,380 L 170,480" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="176.0" y="424.5" width="31.8" height="15.5" fill="#FFFFFF"/>
+<text x="176" y="435" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">keep</text>
+<path d="M 580,380 L 580,480" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="586.0" y="424.5" width="48.2" height="15.5" fill="#FFFFFF"/>
+<text x="586" y="435" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">confirm</text>
+<path d="M 270,380 L 270,450 L 540,450 L 540,480" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="337.2" y="433.5" width="135.6" height="15.5" fill="#FFFFFF"/>
+<text x="405" y="444" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">moderator hide (queued)</text>
+<path d="M 430,380 L 430,420 L 280,420 L 280,480" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="282.2" y="403.5" width="135.6" height="15.5" fill="#FFFFFF"/>
+<text x="350" y="414" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">restore (action queued)</text>
+<path d="M 370,518 L 300,518" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="310.9" y="501.5" width="48.2" height="15.5" fill="#FFFFFF"/>
+<text x="335" y="512" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">restore</text>
+<path d="M 620,505 L 660,505 L 660,535 L 620,535" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="666.0" y="512.2" width="45.7" height="14.8" fill="#FFFFFF"/>
+<text x="666" y="522" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">confirm</text>
+<rect x="720" y="410" width="280" height="150" rx="7" fill="#FFFFFF" stroke="#C9D1DB" stroke-width="1.1"/>
+<text x="734" y="432" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">What a decision stores</text>
+<text x="734" y="452.0" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">keep / restore → override keep;</text>
+<text x="734" y="467.5" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">related signatures are revoked</text>
+<text x="734" y="483.0" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">hide / confirm → override hide;</text>
+<text x="734" y="498.5" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">the signature is added or promoted</text>
+<text x="734" y="514.0" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">every moderator action writes a feedback row</text>
+<text x="734" y="529.5" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">visibility changes only after the</text>
+<text x="734" y="545.0" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">store confirms the action</text>
+<text x="50" y="578" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A pending hide is cancelled before it reaches the store when a keep override exists. A moderator keep never hides anything.</text>
+<text x="50" y="595" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">Restore and confirm are accepted for any hidden item, whether its review is pending or resolved.</text>
+<rect x="30" y="620" width="1020" height="236" rx="8" fill="#F7F8FC" stroke="#8C96A5" stroke-width="1.2"/>
+<text x="44" y="644" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">C. External action lifecycle (actions.status)</text>
+<rect x="70" y="700" width="200" height="58" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="82" y="723" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">pending</text>
+<text x="82" y="745" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">queued in the outbox</text>
+<rect x="400" y="700" width="240" height="58" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="412" y="723" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">done</text>
+<text x="412" y="745" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">store accepted; visibility updated</text>
+<rect x="770" y="700" width="210" height="58" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="782" y="723" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">failed</text>
+<text x="782" y="745" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">final error stored</text>
+<path d="M 270,729 L 400,729" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="286.3" y="711.5" width="97.4" height="15.5" fill="#FFFFFF"/>
+<text x="335" y="722" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">adapter succeeds</text>
+<path d="M 170,758 L 170,800 L 875,800 L 875,758" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="409.4" y="783.5" width="201.1" height="15.5" fill="#FFFFFF"/>
+<text x="510" y="794" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">final failure or attempts exhausted</text>
+<path d="M 130,700 L 130,670 L 240,670 L 240,700" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="252" y="675" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">retryable failure and attempts &lt; 5: backoff 30 s, 2 min, 10 min, 1 h</text>
+<text x="70" y="826" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A pending hide is marked done with the note 'cancelled by moderator keep' when a keep override exists.</text>
+<text x="70" y="844" font-family="Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">Shadow-mode decisions create no actions. Simulator channels never create external actions.</text>
+</svg>

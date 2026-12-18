@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="850" viewBox="0 0 1100 850">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+</defs>
+<rect x="0" y="0" width="1100" height="850" fill="#FFFFFF"/>
+<rect x="30" y="24" width="1040" height="344" rx="8" fill="#F7FAF7" stroke="#7FB58B" stroke-width="1.2"/>
+<text x="44" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">A. Event queue — pipeline_loop</text>
+<rect x="70" y="96" width="170" height="64" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="82" y="119" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">queued</text>
+<text x="82" y="141" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">waiting for a claim</text>
+<rect x="300" y="96" width="220" height="64" rx="8" fill="#FFF7E6" stroke="#C98A1B" stroke-width="1.4"/>
+<text x="312" y="119" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">processing</text>
+<text x="312" y="141" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">claimed by one worker</text>
+<rect x="620" y="96" width="180" height="64" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="632" y="119" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">done</text>
+<text x="632" y="141" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">decision persisted</text>
+<rect x="890" y="96" width="160" height="64" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="902" y="119" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">failed</text>
+<text x="902" y="141" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">attempts ≥ 3</text>
+<rect x="70" y="232" width="440" height="100" rx="8" fill="#F5F7FA" stroke="#8C96A5" stroke-width="1.4"/>
+<text x="82" y="255" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Model error inside a batch</text>
+<text x="82" y="277" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">a model error removes scores for all surviving events in the batch</text>
+<text x="82" y="294" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">phone/URL evidence → REVIEW (degraded_no_model); decisions still persisted</text>
+<rect x="620" y="210" width="430" height="112" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="632" y="233" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Claim rule</text>
+<text x="632" y="255" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">queued, or processing with locked_at older than 2 minutes</text>
+<text x="632" y="272" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">oldest received_at first · FOR UPDATE SKIP LOCKED</text>
+<text x="632" y="289" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">limit batch size 32 · idle sleep 200 ms</text>
+<path d="M 240,128 L 300,128" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="270" y="118" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1f2937">claim batch</text>
+<path d="M 520,128 L 620,128" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="570" y="116" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1f2937">commit per event</text>
+<path d="M 340,160 L 340,232" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="332" y="202" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#1f2937">model error</text>
+<path d="M 480,160 L 480,178 L 970,178 L 970,160" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="750" y="171" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1f2937">failure and attempts ≥ 3</text>
+<path d="M 300,142 L 272,142 L 272,200 L 155,200 L 155,160" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="214" y="192" font-family="Helvetica, Arial, sans-serif" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1f2937">failure and attempts &lt; 3</text>
+<path d="M 380,96 L 380,68 L 470,68 L 470,96" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="478" y="72" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">stale lock older than 2 min is reclaimed</text>
+<text x="44" y="356" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A worker crash leaves status processing; the lock timeout lets another worker claim the batch again.</text>
+<rect x="30" y="386" width="1040" height="236" rx="8" fill="#FFF9F5" stroke="#D98E2B" stroke-width="1.2"/>
+<text x="44" y="410" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">B. Action outbox — actions_loop</text>
+<rect x="70" y="456" width="200" height="60" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="82" y="479" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">pending</text>
+<text x="82" y="501" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">next_attempt_at due</text>
+<rect x="420" y="456" width="240" height="60" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="432" y="479" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">done</text>
+<text x="432" y="501" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">visibility updated on success</text>
+<rect x="820" y="456" width="190" height="60" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="832" y="479" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">failed</text>
+<text x="832" y="501" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">final error stored</text>
+<path d="M 270,486 L 420,486" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="296.3" y="467.5" width="97.4" height="15.5" fill="#FFFFFF"/>
+<text x="345" y="478" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">adapter succeeds</text>
+<path d="M 135,456 L 135,432 L 235,432 L 235,456" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="248" y="436" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">retryable error and attempts &lt; 5: backoff 30 s, 2 min, 10 min, 1 h</text>
+<path d="M 170,516 L 170,566 L 900,566 L 900,516" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="450.8" y="549.5" width="168.3" height="15.5" fill="#FFFFFF"/>
+<text x="535" y="560" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">final failure or attempts ≥ 5</text>
+<text x="44" y="602" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A pending hide cancelled by a matching keep override becomes done with last_error 'cancelled by moderator keep' before any store call.</text>
+<rect x="30" y="642" width="1040" height="156" rx="8" fill="#F7F8FC" stroke="#8C96A5" stroke-width="1.2"/>
+<text x="44" y="666" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">C. Store channel health — poller_loop</text>
+<rect x="70" y="692" width="220" height="58" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="82" y="715" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">channel active</text>
+<text x="82" y="737" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">polled every 15 s by default</text>
+<rect x="450" y="692" width="260" height="58" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="462" y="715" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">channel paused (status error)</text>
+<text x="462" y="737" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">automatic polling stops for this channel</text>
+<path d="M 290,721 L 450,721" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="309.4" y="704.7" width="121.2" height="14.3" fill="#FFFFFF"/>
+<text x="370" y="714" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">5 failed polls in a row</text>
+<text x="750" y="710" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">Generic webhook retries run in the action outbox;</text>
+<text x="750" y="728" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">poller failures only pause the affected channel.</text>
+<text x="750" y="746" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A healthy channel keeps its own schedule.</text>
+<text x="44" y="830" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">Every failure path keeps the event or action recoverable except after the final attempt; the last error is stored for diagnosis.</text>
+</svg>

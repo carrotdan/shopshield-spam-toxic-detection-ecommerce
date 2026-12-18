@@ -1,0 +1,872 @@
+"""Generate the architecture, sequence, flow and state diagrams for Chapter 3.
+
+Every diagram uses only facts from the ShopShield AI code, database schema and
+configuration. Labels are in English.
+
+Files written to this folder (SVG + PNG):
+  deployment_diagram      Docker Compose services and ports
+  backend_components      API process, worker loops and shared modules
+  pipeline_flow           moderation layers and the decision flow
+  moderation_sequence     one moderation cycle across components
+  lifecycle_states        event, review, visibility and action states
+  queue_failure_flow      queue claiming, retries, degraded mode and outbox
+  data_pipeline           training data construction steps
+  training_calibration    training, calibration and model selection
+  api_screen_map          API groups and dashboard screens
+
+Run: python3 final_reports/draft/figures/make_ch3_diagrams.py
+Requires: PyMuPDF (fitz).
+"""
+
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_diagrams import FONT, LINE, SVG, save  # noqa: E402
+
+OUT = Path(__file__).resolve().parent
+
+BLUE = ("#E8F1FB", "#4A7DBD")
+GREEN = ("#EAF4EA", "#4C9A5B")
+ORANGE = ("#FFF3E0", "#D98E2B")
+PURPLE = ("#EEF0FB", "#5B6BB5")
+PINK = ("#FDF0F5", "#B5568B")
+YELLOW = ("#FFF7E6", "#C98A1B")
+GREY = ("#F5F7FA", "#8C96A5")
+WHITE = ("#FFFFFF", "#7A8797")
+
+
+def defs() -> str:
+    return (
+        '<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" '
+        'markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">'
+        f'<path d="M0,0 L10,5 L0,10 z" fill="{LINE}"/></marker>'
+    )
+
+
+def box(s, x, y, w, h, title, lines=(), fill=WHITE, stroke=None, ts=13, ls=11.5,
+        title_color="#1f2937"):
+    fill_c, stroke_c = fill
+    s.rect(x, y, w, h, fill=fill_c, stroke=stroke or stroke_c, rx=8, sw=1.4)
+    s.text(x + 12, y + 23, title, size=ts, weight="bold", fill=title_color)
+    for i, line in enumerate(lines):
+        s.text(x + 12, y + 45 + i * 17, line, size=ls)
+
+
+def arrow(s, pts, label=None, lx=None, ly=None, dashed=False, color=LINE, size=10.5,
+          anchor="middle"):
+    d = "M " + " L ".join(f"{x},{y}" for x, y in pts)
+    dash = ' stroke-dasharray="6 4"' if dashed else ""
+    s.add(
+        f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.5" '
+        f'stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"{dash}/>'
+    )
+    if label:
+        if lx is None:
+            lx = (pts[0][0] + pts[-1][0]) / 2
+        if ly is None:
+            ly = (pts[0][1] + pts[-1][1]) / 2 - 4
+        w = max(30, len(label) * size * 0.52 + 10)
+        bx = lx - w / 2 if anchor == "middle" else (lx - w if anchor == "end" else lx)
+        s.add(
+            f'<rect x="{bx:.1f}" y="{ly - size:.1f}" width="{w:.1f}" '
+            f'height="{size + 5:.1f}" fill="#FFFFFF"/>'
+        )
+        s.text(lx, ly, label, size=size, fill="#374151", anchor=anchor)
+
+
+def line(s, pts, color=LINE, dashed=False):
+    d = "M " + " L ".join(f"{x},{y}" for x, y in pts)
+    dash = ' stroke-dasharray="5 5"' if dashed else ""
+    s.add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.2"{dash}/>')
+
+
+# ---------------------------------------------------------------------------
+# Figure 3.5 in the chapter: deployment
+# ---------------------------------------------------------------------------
+
+def deployment() -> None:
+    W, H = 1120, 880
+    s = SVG(W, H)
+
+    s.rect(20, 20, 1080, 820, fill="#FAFBFC", stroke="#C9D1DB", sw=1.2)
+    s.text(36, 44, "HOST MACHINE — Linux x86-64 · Docker Engine · NVIDIA Container Toolkit",
+           size=11, weight="bold", fill="#6B7280")
+
+    # ShopShield stack
+    s.rect(40, 68, 700, 740, fill="#F5F8FD", stroke="#4A7DBD", sw=1.3)
+    s.text(56, 90, "Compose stack: shopshield (docker-compose.yml)",
+           size=14, weight="bold", fill="#1f2937")
+
+    box(s, 70, 112, 270, 96, "web  (profile: prod)",
+        ["nginx:1.27-alpine · host port 5173:80", "serves the built React dashboard",
+         "browser calls the API at :8000; login uses JWT"], fill=ORANGE)
+    box(s, 70, 258, 280, 138, "api — FastAPI (uvicorn)",
+        ["port 8000:8000 · build: ./backend", "env: DATABASE_URL · MODEL_DIR",
+         "mounts ./models (read-only)", "NEVER loads the ML model",
+         "waits for db healthy (pg_isready)"], fill=GREEN)
+    box(s, 400, 258, 310, 138, "worker  (CPU, default)",
+        ["python -m app.worker · same image as api", "five asyncio loops",
+         "loads the model once · mounts models (ro)", "default when no GPU is requested",
+         "waits for db healthy"], fill=PINK)
+    box(s, 400, 432, 310, 116, "worker-gpu  (profile: gpu)",
+        ["same image and command", "NVIDIA device ×1 · MODEL_DEVICE=auto",
+         "use instead of the default worker", "only one worker runs at a time"],
+        fill=PINK)
+    box(s, 70, 450, 280, 142, "db — PostgreSQL 16",
+        ["port 5432:5432", "volume db_data:/var/lib/postgresql/data",
+         "healthcheck: pg_isready", "events (queue) · decisions · actions · config",
+         "API and worker use it; 5432 is published"], fill=PURPLE)
+    box(s, 400, 600, 310, 106, "models/ volume (read-only)",
+        ["./models:/models mounted read-only", "model_meta.json + weights + tokenizer",
+         "MODEL_DIR=/models/current", "mounted by api, worker and worker-gpu"],
+        fill=YELLOW)
+    box(s, 70, 630, 280, 96, ".env (optional)",
+        ["env_file: .env (required: false)", "DATABASE_URL and MODEL_DIR set in Compose",
+         "secrets come from the environment"], fill=GREY)
+
+    arrow(s, [(210, 396), (210, 450)], "SQL :5432", lx=216, ly=428, anchor="start")
+    arrow(s, [(490, 396), (490, 414), (335, 414), (335, 450)],
+          "SQL :5432 (thread pool)", lx=414, ly=408)
+    arrow(s, [(555, 548), (555, 600)], "read-only mount", lx=560, ly=578, anchor="start",
+          dashed=True)
+
+    # WooCommerce demo stack
+    s.rect(770, 68, 310, 470, fill="#FFF9F5", stroke="#D98E2B", sw=1.3)
+    s.text(786, 90, "Compose stack: woo-demo (infra/woo-demo)",
+           size=13.5, weight="bold", fill="#1f2937")
+    box(s, 790, 112, 270, 116, "wordpress",
+        ["wordpress:php8.2-apache", "port 8080:80", "WooCommerce reviews API",
+         "volume woo_html"], fill=ORANGE)
+    box(s, 790, 262, 270, 96, "db",
+        ["mariadb:11", "volume woo_db", "healthcheck: innodb initialized"], fill=BLUE)
+    box(s, 790, 392, 270, 96, "wpcli",
+        ["wordpress:cli", "setup and seed helper", "shares volume woo_html"], fill=GREY)
+    arrow(s, [(925, 228), (925, 262)], "DB :3306", lx=931, ly=249, anchor="start")
+
+    # worker <-> store arrows (top/bottom of wordpress box)
+    arrow(s, [(710, 310), (745, 310), (745, 150), (790, 150)], dashed=True)
+    s.text(738, 140, "poll reviews", size=10, anchor="end", fill="#374151")
+    arrow(s, [(790, 190), (745, 190), (745, 340), (710, 340)])
+    s.text(738, 324, "hide / restore", size=10, anchor="end", fill="#374151")
+
+    s.text(786, 506, "Dockerized worker uses host.docker.internal:8080.", size=10.5,
+           fill="#6B7280")
+    s.text(786, 522, "Browser uses the dashboard on :5173 and the API on :8000.",
+           size=10.5, fill="#6B7280")
+
+    # external client / store
+    s.rect(770, 560, 310, 210, fill="#F8FAFC", stroke="#8C96A5", sw=1.2)
+    s.text(786, 584, "External client or platform", size=13, weight="bold")
+    s.text(786, 607, "POST /v1/events or /batch (API key)", size=11.2)
+    s.text(786, 625, "Generic API channel: ShopShield calls", size=11.2)
+    s.text(786, 642, "the tenant webhook for hide / restore,", size=11.2)
+    s.text(786, 659, "signed with HMAC-SHA256.", size=11.2)
+    s.text(786, 684, "Simulator channel: no external actions.", size=10.5, fill="#6B7280")
+    s.text(786, 702, "WooCommerce channel: polled every 15 s", size=10.5, fill="#6B7280")
+    s.text(786, 719, "by default; hide sets status hold and", size=10.5, fill="#6B7280")
+    s.text(786, 736, "restore sets status approved.", size=10.5, fill="#6B7280")
+
+    s.text(40, 862,
+           "Only the db volume and the read-only models directory are shared with the host. The API never imports PyTorch; the worker loads the model once.",
+           size=11, fill="#6B7280")
+    save("deployment_diagram", s.render(defs()))
+
+
+# ---------------------------------------------------------------------------
+# Figure 3.2 in the chapter: backend and worker components
+# ---------------------------------------------------------------------------
+
+def backend_components() -> None:
+    W, H = 1080, 760
+    s = SVG(W, H)
+
+    # API process frame
+    s.rect(30, 30, 490, 300, fill="#F2F9F2", stroke="#4C9A5B", sw=1.4)
+    s.text(46, 53, "API process — FastAPI (uvicorn)", size=15, weight="bold")
+    s.text(46, 70, "Handles HTTP requests and configuration. Does not load the model.",
+           size=11.2, fill="#4B5563")
+    routers = [
+        "Auth", "Events & batch", "Queue & feedback", "Stats",
+        "Policy", "Rules", "Channels", "API keys",
+        "Users", "Tenants", "Audit & dry-run", "System",
+    ]
+    for i, name in enumerate(routers):
+        cx = 46 + (i % 3) * 152
+        cy = 88 + (i // 3) * 52
+        s.rect(cx, cy, 142, 40, fill="#FFFFFF", stroke="#7FB58B", rx=6, sw=1.1)
+        s.text(cx + 71, cy + 25, name, size=11.5, anchor="middle", weight="bold")
+
+    box(s, 30, 350, 490, 62, "Core modules",
+        ["config · security (JWT, Argon2id, API keys) · logging · rate limit · errors"],
+        fill=GREY, ts=12.5)
+    box(s, 30, 445, 490, 160, "Database layer — PostgreSQL 16 (SQLAlchemy models)",
+        ["events (queue) · decisions · actions (outbox) · feedback",
+         "overrides · spam_signatures · audit_jobs · audit_items · audit_log",
+         "tenants · users · api_keys · channels · rules",
+         "tenant-scoped queries; row-level locks for the queue"],
+        fill=PURPLE, ts=12.5)
+
+    # Worker frame
+    s.rect(560, 30, 490, 300, fill="#FDF3F8", stroke="#B5568B", sw=1.4)
+    s.text(576, 53, "Worker process — python -m app.worker", size=15, weight="bold")
+    s.text(576, 70, "One process runs five asyncio loops; the model is loaded once.",
+           size=11.2, fill="#4B5563")
+    loops = [
+        ("pipeline_loop", "claims events, runs the pipeline, persists decisions"),
+        ("jobs_loop", "dry-run traces and CSV audit jobs through the shared preview"),
+        ("poller_loop", "polls active store channels every 15 s by default"),
+        ("actions_loop", "executes the outbox: hide / restore with backoff"),
+        ("retention_loop", "daily: clears old review text and old audit items"),
+    ]
+    for i, (name, desc) in enumerate(loops):
+        y = 86 + i * 46
+        s.rect(576, y, 458, 38, fill="#FFFFFF", stroke="#D391B3", rx=6, sw=1.1)
+        s.text(588, y + 16, name, size=11.8, weight="bold")
+        s.text(588, y + 31, desc, size=10.5, fill="#4B5563")
+
+    # Shared worker modules
+    box(s, 560, 360, 240, 150, "Moderation core",
+        ["normalise (model + rule views)", "rules and evidence",
+         "overrides, exact cache, SimHash", "burst count",
+         "decide() — pure function", "pipeline: plan, batch, persist"],
+        fill=ORANGE, ts=12.5, ls=11)
+    box(s, 820, 360, 230, 150, "ML layer",
+        ["ModelBackend", "torch backend (InfoXLM)",         "dummy backend (dev / tests)",
+         "model metadata / versions", "temperature calibration",
+         "word-occlusion explanation"],
+        fill=YELLOW, ts=12.5, ls=11)
+    box(s, 560, 535, 490, 120, "Integration layer — used by poller_loop and actions_loop",
+        ["WooCommerce adapter: poll reviews, hide = status hold, restore = approved",
+         "Generic API adapter: signed webhook for hide / restore",
+         "Simulator channel: decisions only, no external actions",
+         "Poller helpers · actions outbox execution"],
+        fill=BLUE, ts=12.5, ls=11)
+
+    arrow(s, [(275, 330), (275, 350)], "calls", lx=280, ly=344, anchor="start")
+    arrow(s, [(275, 412), (275, 445)], "SQL", lx=280, ly=432, anchor="start")
+    arrow(s, [(680, 330), (680, 360)], "pipeline and jobs loops", lx=680, ly=348)
+    arrow(s, [(800, 470), (820, 470)])
+    arrow(s, [(560, 600), (540, 600), (540, 570), (520, 570)])
+
+    s.text(30, 650, "Shared modules: config, security, logging, errors and database models.",
+           size=11.5, fill="#4B5563")
+    s.text(30, 672, "The API never loads the model. Only the worker runs moderation, polling, external actions and retention.",
+           size=11.5, fill="#4B5563")
+    s.text(30, 694, "A slow model therefore cannot block API responses; the worker and API communicate only through PostgreSQL.",
+           size=11.5, fill="#4B5563")
+    save("backend_components", s.render(defs()))
+
+
+# ---------------------------------------------------------------------------
+# Figure 3.4 in the chapter: moderation sequence
+# ---------------------------------------------------------------------------
+
+def moderation_sequence() -> None:
+    W, H = 1120, 790
+    s = SVG(W, H)
+
+    lanes = [
+        (90, "Store / channel", ORANGE),
+        (270, "API process", GREEN),
+        (450, "PostgreSQL", PURPLE),
+        (640, "Worker: poller + pipeline", PINK),
+        (850, "Worker: actions", PINK),
+        (1035, "Dashboard / moderator", BLUE),
+    ]
+    for x, name, (fill_c, stroke_c) in lanes:
+        s.rect(x - 82, 20, 164, 44, fill=fill_c, stroke=stroke_c, rx=7, sw=1.3)
+        s.text(x, 39, name, size=11.5, weight="bold", anchor="middle")
+        if "\n" in name:
+            pass
+        line(s, [(x, 64), (x, 735)], color="#9CA3AF", dashed=True)
+
+    # helper for labels across two lanes
+    def msg(y, x1, x2, text, dashed=False, label_dy=-5):
+        arrow(s, [(x1, y), (x2, y)], dashed=dashed)
+        s.text((x1 + x2) / 2, y + label_dy, text, size=10.3, fill="#374151", anchor="middle")
+
+    msg(104, 90, 270, "1a. POST /v1/events or /v1/events/batch (API key)", label_dy=-6)
+    arrow(s, [(640, 118), (90, 118)], dashed=True)
+    s.text(365, 112, "1b. poller fetches new reviews (WooCommerce REST)", size=10.3,
+           fill="#374151", anchor="middle")
+    msg(146, 270, 450, "INSERT event, status = queued; return 202")
+    msg(172, 640, 450, "insert polled events (ON CONFLICT ignores duplicates)")
+    msg(202, 640, 450, "claim batch: UPDATE ... FOR UPDATE SKIP LOCKED")
+
+    # self processing box
+    s.rect(496, 224, 480, 58, fill="#FFFFFF", stroke="#D391B3", rx=7, sw=1.2)
+    s.text(506, 244, "L0 normalise → memory / exact cache → rules", size=11)
+    s.text(506, 262, "→ near-duplicate + burst → InfoXLM batch → decide()", size=11)
+    s.text(506, 278, "Explanations only for REVIEW / HIDE (skipped if backlog > 200)",
+           size=10.2, fill="#6B7280")
+
+    msg(312, 640, 450,
+        "one transaction: decision, event done + state, action / signature if HIDE")
+
+    # dashboard reads
+    msg(350, 1035, 270, "2a. GET /v1/queue, /v1/events/{id} (JWT)", label_dy=-5)
+    msg(376, 270, 450, "SELECT tenant-scoped rows (queue, decisions, feedback)")
+    arrow(s, [(450, 402), (270, 402)], dashed=True)
+    s.text(360, 396, "rows", size=10.3, fill="#374151", anchor="middle")
+    arrow(s, [(270, 426), (1035, 426)], dashed=True)
+    s.text(652, 420, "2b. items with scores, reasons, thresholds and explanation",
+           size=10.3, fill="#374151", anchor="middle")
+
+    # actions loop
+    msg(464, 850, 450, "3a. claim due action (status pending, next_attempt_at ≤ now)")
+    msg(496, 850, 90, "3b. WooCommerce hide (status = hold) or restore (status = approved)", label_dy=-6)
+    arrow(s, [(90, 522), (850, 522)], dashed=True)
+    s.text(470, 516, "3c. adapter response: ok / retryable / permanent error", size=10.3,
+           fill="#374151", anchor="middle")
+    msg(552, 850, 450, "3d. action done; visibility hidden / visible on success")
+
+    # moderator feedback
+    msg(590, 1035, 270, "4a. POST /v1/events/{id}/feedback (keep / hide / restore / confirm)")
+    msg(620, 270, 450, "feedback row + override + review_state = resolved; new action if needed")
+    arrow(s, [(450, 646), (270, 646)], dashed=True)
+    s.text(360, 640, "committed", size=10.3, fill="#374151", anchor="middle")
+    arrow(s, [(270, 670), (1035, 670)], dashed=True)
+    s.text(652, 664, "4b. updated review state and visibility", size=10.3,
+           fill="#374151", anchor="middle")
+
+    s.text(40, 748,
+           "Only hide and restore change the store; nothing is deleted or edited. A moderator keep cancels a pending hide before it reaches the store.",
+           size=10.8, fill="#6B7280")
+    s.text(40, 765,
+           "Poller, pipeline and actions run in the same worker process as five asynchronous loops; only the database is shared with the API.",
+           size=10.8, fill="#6B7280")
+    save("moderation_sequence", s.render(defs()))
+
+
+# ---------------------------------------------------------------------------
+# Figure 3.8 in the chapter: moderation pipeline and decision flow
+# ---------------------------------------------------------------------------
+
+def pipeline_flow() -> None:
+    W, H = 1120, 1030
+    s = SVG(W, H)
+
+    # main column
+    box(s, 70, 36, 330, 54, "Event claimed by pipeline_loop",
+        ["queued, or processing for more than 2 minutes"], fill=GREY, ts=12.5)
+
+    box(s, 70, 126, 330, 86, "L0 — Normalise",
+        ["model text: HTML strip · NFKC · whitespace · cap 3,000",
+         "rule text: folds diacritics, de-obfuscates, leet/teen-code",
+         "outputs: hashes, empty-text flag, two text views"],
+        fill=BLUE, ts=13)
+    box(s, 70, 252, 330, 58, "Moderator override for norm_hash?",
+        ["keep or hide verdict saved by a moderator"], fill=ORANGE, ts=12.5)
+    box(s, 70, 348, 330, 60, "Exact-text cache hit?",
+        ["same text, policy and model version · 7 days · non-shadow"], fill=ORANGE, ts=12.5)
+    box(s, 70, 448, 330, 92, "L1 — Rules and evidence",
+        ["contact evidence: phone · URL · keyword",
+         "tenant whitelist removes contact evidence",
+         "blacklist HIDE short-circuits the pipeline"],
+        fill=GREEN, ts=13)
+    box(s, 70, 580, 330, 76, "L1.5 — Duplicate and burst",
+        ["SimHash near-duplicate (bands, Hamming ≤ 3, 30 days)",
+         "burst: author has 3+ events in 10 min (including this)"],
+        fill=YELLOW, ts=13)
+    box(s, 70, 696, 330, 76, "L2 — Model batch",
+        ["InfoXLM-base on survivors · sub-batch 16 · fp16 on CUDA",
+         "calibrated p_toxic and p_spam; model error → no scores"],
+        fill=PINK, ts=13)
+    box(s, 70, 812, 330, 104, "decide() — pure decision function",
+        ["policy thresholds adjusted by evidence, then floors",
+         "p ≥ hide → HIDE signal · p ≥ review → REVIEW signal",
+         "burst / near-dup upgrade · low-rating and review-only guards",
+         "result: decision, labels, reasons, thresholds, layer"],
+        fill=PURPLE, ts=13, ls=11)
+
+    # callouts on the right
+    callouts = [
+        (116, "Text is empty → APPROVE · l0_empty", "the model is never called"),
+        (242, "Override → APPROVE or HIDE · l1_memory", "keep / hide result reused"),
+        (336, "Cache hit → reuse stored decision · l1_memory", "no rules and no model call"),
+        (436, "Blacklist HIDE → HIDE · l1_rules", "skips near-dup and model"),
+        (566, "Model unavailable → no scores", "phone/URL (if enabled) → REVIEW (degraded_no_model)"),
+    ]
+    for y, t1, t2 in callouts:
+        s.rect(470, y, 330, 55, fill="#FFFFFF", stroke="#9CA3AF", rx=7, sw=1.1)
+        s.text(482, y + 21, t1, size=11.2, weight="bold")
+        s.text(482, y + 39, t2, size=10.4, fill="#4B5563")
+    for y_src, y_dst in [(163, 143), (281, 269), (378, 363), (494, 463), (734, 593)]:
+        arrow(s, [(400, y_src), (470, y_dst)], color="#6B7280")
+
+    # algorithm details panel
+    s.rect(830, 126, 272, 330, fill="#F8F9FC", stroke="#8C96A5", rx=7, sw=1.1)
+    s.text(842, 149, "Evidence adjustments", size=12, weight="bold")
+    for i, t in enumerate([
+        "phone/URL (not whitelisted):",
+        "  spam review −0.30 · hide −0.10",
+        "soft toxic lexicon hit:",
+        "  toxic review −0.30",
+        "floors: review ≥ 0.20 · hide ≥ 0.80",
+        "if hide ≤ review: hide = min(0.999, review+0.05)",
+        "",
+        "Combination rules:",
+        "burst upgrades to HIDE when spam",
+        "severity ≥ REVIEW; near-dup upgrades",
+        "to HIDE if the neighbour was confirmed",
+        "or spam severity ≥ REVIEW",
+        "",
+        "Guards:",
+        "low rating ≤ 2 with only model_toxic",
+        "and p_toxic < 0.99 → REVIEW",
+        "mode review_only: HIDE → REVIEW",
+        "mode shadow: store only, no action",
+    ]):
+        s.text(842, 170 + i * 15.5, t, size=10.2)
+    box(s, 830, 478, 272, 132, "Outputs",
+        ["APPROVE: visible, no queue", "REVIEW: visible, in moderator queue",
+         "HIDE: stored; active store channel queues", "a reversible outbox hide action",
+         "Labels: toxic, spam, both or none"],
+        fill=GREEN, ts=12.5, ls=10.8)
+
+    # outputs at bottom
+    outs = [
+        (70, "APPROVE", "clean · visible", GREEN),
+        (325, "REVIEW", "in moderator queue · visible", ORANGE),
+        (580, "HIDE", "reversible store hide (active mode)", PINK),
+    ]
+    for x, name, desc, fillc in outs:
+        s.rect(x, 928, 220, 54, fill=fillc[0], stroke=fillc[1], rx=7, sw=1.3)
+        s.text(x + 110, 951, name, size=13, weight="bold", anchor="middle")
+        s.text(x + 110, 969, desc, size=10.2, anchor="middle", fill="#4B5563")
+    arrow(s, [(150, 916), (170, 928)])
+    arrow(s, [(235, 916), (420, 928)])
+    arrow(s, [(300, 916), (650, 928)])
+    s.text(840, 958, "Persist one transaction per event:", size=11, weight="bold")
+    s.text(840, 975, "decision · event state · action/signature (HIDE)", size=10.5)
+    s.text(840, 991, "explanations only for REVIEW / HIDE", size=10.5)
+    arrow(s, [(805, 955), (830, 955)], dashed=True)
+
+    # main flow arrows
+    for y1, y2 in [(90, 126), (212, 252), (310, 348), (408, 448), (540, 580),
+                   (656, 696), (772, 812)]:
+        arrow(s, [(235, y1), (235, y2)])
+    s.text(40, 1005,
+           "Shadow mode stores the decision with shadow = true and creates no external action. Review-only mode downgrades every HIDE to REVIEW.",
+           size=10.5, fill="#6B7280")
+    save("pipeline_flow", s.render(defs()))
+
+
+# ---------------------------------------------------------------------------
+# Figure 3.7 in the chapter: lifecycle states
+# ---------------------------------------------------------------------------
+
+def lifecycle_states() -> None:
+    W, H = 1080, 880
+    s = SVG(W, H)
+
+    # A. event status
+    s.rect(30, 24, 1020, 196, fill="#F7FAF7", stroke="#7FB58B", sw=1.2)
+    s.text(44, 48, "A. Event processing state (events.status)", size=13.5, weight="bold")
+    box(s, 70, 66, 170, 62, "queued", ["waiting in the queue"], fill=BLUE, ts=13)
+    box(s, 360, 66, 190, 62, "processing", ["locked by one worker"], fill=YELLOW, ts=13)
+    box(s, 690, 66, 170, 62, "done", ["decision persisted"], fill=GREEN, ts=13)
+    box(s, 420, 148, 170, 50, "failed", ["attempts ≥ 3"], fill=ORANGE, ts=12.5)
+    arrow(s, [(240, 97), (360, 97)], "claim: attempts + 1", lx=300, ly=88)
+    arrow(s, [(550, 97), (690, 97)], "persist succeeds", lx=620, ly=88)
+    arrow(s, [(400, 128), (400, 166), (240, 166), (240, 130)],
+          "failure and attempts < 3", lx=320, ly=180)
+    arrow(s, [(455, 128), (455, 148)], "attempts ≥ 3", lx=458, ly=142, anchor="start")
+    s.text(70, 208,
+           "An event left in processing for more than 2 minutes can be claimed again by any worker (FOR UPDATE SKIP LOCKED).",
+           size=10.6, fill="#4B5563")
+
+    # B. review / visibility
+    s.rect(30, 238, 1020, 364, fill="#FDF8F2", stroke="#D98E2B", sw=1.2)
+    s.text(44, 262, "B. Review state, visibility and moderator actions",
+           size=13.5, weight="bold")
+    box(s, 50, 292, 250, 88, "visible · review_state = pending",
+        ["REVIEW, or HIDE before the external", "action succeeds"],
+        fill=ORANGE, ts=11.8, ls=10.6)
+    box(s, 370, 292, 250, 88, "hidden · review_state = pending",
+        ["auto-hidden on the store", "waiting for confirm or restore"],
+        fill=PURPLE, ts=11.8, ls=10.6)
+    box(s, 720, 292, 280, 88, "visible · review_state = none",
+        ["APPROVE decision; no queue item", "no external action"],
+        fill=GREY, ts=11.8, ls=10.6)
+    box(s, 50, 480, 250, 76, "visible · resolved",
+        ["after keep, or after restore succeeds", "override keep · signatures revoked"],
+        fill=GREEN, ts=12, ls=10.5)
+    box(s, 370, 480, 250, 76, "hidden · resolved",
+        ["after hide succeeds, or after confirm", "restore or confirm still accepted"],
+        fill=GREEN, ts=12, ls=10.5)
+
+    arrow(s, [(300, 336), (370, 336)], "auto-hide action succeeds", lx=335, ly=326)
+    arrow(s, [(170, 380), (170, 480)], "keep", lx=176, ly=435, anchor="start")
+    arrow(s, [(580, 380), (580, 480)], "confirm", lx=586, ly=435, anchor="start")
+    arrow(s, [(270, 380), (270, 450), (540, 450), (540, 480)],
+          "moderator hide (queued)", lx=405, ly=444)
+    arrow(s, [(430, 380), (430, 420), (280, 420), (280, 480)],
+          "restore (action queued)", lx=350, ly=414)
+    arrow(s, [(370, 518), (300, 518)], "restore", lx=335, ly=512)
+    arrow(s, [(620, 505), (660, 505), (660, 535), (620, 535)], "confirm", lx=666, ly=522,
+          anchor="start", size=9.8)
+
+    s.rect(720, 410, 280, 150, fill="#FFFFFF", stroke="#C9D1DB", rx=7, sw=1.1)
+    s.text(734, 432, "What a decision stores", size=12, weight="bold")
+    for i, line in enumerate([
+        "keep / restore → override keep;",
+        "related signatures are revoked",
+        "hide / confirm → override hide;",
+        "the signature is added or promoted",
+        "every moderator action writes a feedback row",
+        "visibility changes only after the",
+        "store confirms the action",
+    ]):
+        s.text(734, 452 + i * 15.5, line, size=10.3)
+    s.text(50, 578,
+           "A pending hide is cancelled before it reaches the store when a keep override exists. A moderator keep never hides anything.",
+           size=10.8, fill="#4B5563")
+    s.text(50, 595,
+           "Restore and confirm are accepted for any hidden item, whether its review is pending or resolved.",
+           size=10.8, fill="#4B5563")
+
+    # C. action status
+    s.rect(30, 620, 1020, 236, fill="#F7F8FC", stroke="#8C96A5", sw=1.2)
+    s.text(44, 644, "C. External action lifecycle (actions.status)", size=13.5,
+           weight="bold")
+    box(s, 70, 700, 200, 58, "pending", ["queued in the outbox"], fill=BLUE, ts=12.5)
+    box(s, 400, 700, 240, 58, "done", ["store accepted; visibility updated"], fill=GREEN, ts=12.5)
+    box(s, 770, 700, 210, 58, "failed", ["final error stored"], fill=ORANGE, ts=12.5)
+    arrow(s, [(270, 729), (400, 729)], "adapter succeeds", lx=335, ly=722)
+    arrow(s, [(170, 758), (170, 800), (875, 800), (875, 758)],
+          "final failure or attempts exhausted", lx=510, ly=794)
+    arrow(s, [(130, 700), (130, 670), (240, 670), (240, 700)])
+    s.text(252, 675,
+           "retryable failure and attempts < 5: backoff 30 s, 2 min, 10 min, 1 h",
+           size=10.4, fill="#374151")
+    s.text(70, 826,
+           "A pending hide is marked done with the note 'cancelled by moderator keep' when a keep override exists.",
+           size=10.6, fill="#4B5563")
+    s.text(70, 844,
+           "Shadow-mode decisions create no actions. Simulator channels never create external actions.",
+           size=10.6, fill="#4B5563")
+    save("lifecycle_states", s.render(defs()))
+
+
+# ---------------------------------------------------------------------------
+# Figure 3.9 in the chapter: training data pipeline
+# ---------------------------------------------------------------------------
+
+def data_pipeline() -> None:
+    W, H = 1120, 790
+    s = SVG(W, H)
+
+    box(s, 40, 36, 300, 92, "1. Sources (16)",
+        ["Jigsaw · ViHSD · VOZ-HSD · ViSpamReviews",
+         "ViCTSD · VITHSD (1 row) · ViSFD · ShopeeReviews",
+         "LLM / synthetic / foreign sources · raw rows 343,318"],
+        fill=ORANGE, ts=13, ls=10.8)
+    box(s, 400, 36, 300, 92, "2. Validate and clean",
+        ["empty text dropped (3 rows)",
+         "exact duplicate rows removed: 15,807",
+         "conflicting duplicate labels: 1,809 texts"],
+        fill=BLUE, ts=13, ls=11)
+    box(s, 760, 36, 320, 92, "3. Normalise labels",
+        ["toxic = 1 / spam = 1 per source mapping",
+         "single-task sources: other label = 0",
+         "origin: human · weak · synthetic · llm · unknown"],
+        fill=PURPLE, ts=13, ls=10.8)
+
+    box(s, 40, 200, 300, 92, "4. Balance classes (before split)",
+        ["target 35,645 rows per class",
+         "limited by toxic-only; no both-label rows",
+         "LLMBoth file not available → both = 0"],
+        fill=GREEN, ts=13, ls=10.8)
+    box(s, 400, 200, 300, 92, "5. Group-disjoint split",
+        ["near-duplicate groups stay in one split",
+         "stratified by label combination; final 80 / 10 / 10",
+         "overlap checks: exact text = 0 · groups = 0"],
+        fill=YELLOW, ts=13, ls=10.5)
+    box(s, 760, 200, 320, 92, "6. Train-only augmentation",
+        ["unaccented copies: +16,447 rows",
+         "80 collided with validation / test and dropped",
+         "validation and test are never augmented"],
+        fill=PINK, ts=13, ls=10.8)
+
+    box(s, 40, 390, 300, 96, "Test split — 12,339 rows",
+        ["clean 4,164 · toxic 4,097 · spam 4,078",
+         "Vietnamese 6,454 · English 5,885",
+         "held out from training and threshold choice"],
+        fill=BLUE, ts=13, ls=10.8)
+    box(s, 400, 390, 300, 96, "Validation split — 12,337 rows",
+        ["clean 4,164 · toxic 4,095 · spam 4,078",
+         "Vietnamese 6,451 · English 5,886",
+         "used for thresholds and calibration"],
+        fill=BLUE, ts=13, ls=10.8)
+    box(s, 760, 390, 320, 96, "Training split — 98,706 rows",
+        ["clean 33,308 · toxic 32,776 · spam 32,622",
+         "Vietnamese 51,623 · English 47,083",
+         "training history uses 98,700 rows"],
+        fill=BLUE, ts=13, ls=10.8)
+
+    arrow(s, [(340, 82), (400, 82)])
+    arrow(s, [(700, 82), (760, 82)])
+    arrow(s, [(920, 128), (920, 164), (190, 164), (190, 200)], "after de-duplication",
+          lx=555, ly=158)
+    arrow(s, [(340, 246), (400, 246)])
+    arrow(s, [(700, 246), (760, 246)])
+    arrow(s, [(400, 250), (370, 250), (370, 350), (190, 350), (190, 390)],
+          "test", lx=280, ly=344)
+    arrow(s, [(540, 292), (540, 390)], "validation", lx=546, ly=345, anchor="start")
+    arrow(s, [(920, 292), (920, 390)], "train, then augment", lx=926, ly=345, anchor="start")
+
+    s.rect(40, 530, 1040, 230, fill="#FAFAFB", stroke="#C9D1DB", rx=8, sw=1.1)
+    s.text(56, 556, "Shares and rules after the split", size=13, weight="bold")
+    notes = [
+        "• Each split is close to one third clean, one third toxic-only and one third spam-only; no row carries both labels.",
+        "• Clean and spam are split about 50/50 between Vietnamese and English; Vietnamese toxic-only is slightly prioritised (50.8% of toxic-only).",
+        "• VOZ-HSD weak labels are capped at 50% of Vietnamese toxic-only rows: 7,749 of 11,062 rows kept.",
+        "• VITHSD overlaps ViHSD heavily (10,000 of 10,001 rows); priority de-duplication keeps ViHSD labels and 1 VITHSD row.",
+        "• Language-model rows pass a heuristic quality filter: ViSpamLLM 9,609 / 10,000 and ViHamLLM 9,575 / 10,011 rows kept.",
+        "• Source label conventions: ViHSD toxic only; ViSpamReviews spam only; ViSFD, ShopeeReviews and AmazonReviews clean.",
+        "• The test set is not augmented. Its clean rows include many foreign and synthetic texts, so Chapter 4 reports the Vietnamese headline separately.",
+    ]
+    for i, line in enumerate(notes):
+        s.text(56, 584 + i * 24, line, size=11)
+    save("data_pipeline", s.render(defs()))
+
+
+# ---------------------------------------------------------------------------
+# Figure 3.10 in the chapter: training, calibration and selection
+# ---------------------------------------------------------------------------
+
+def training_calibration() -> None:
+    W, H = 1120, 690
+    s = SVG(W, H)
+
+    box(s, 40, 50, 250, 100, "Unified data split",
+        ["training 98,700 rows", "validation 12,337 rows", "test 12,339 rows"],
+        fill=BLUE, ts=13, ls=11)
+    box(s, 360, 36, 430, 132, "Shared training setup — 4 candidate models",
+        ["InfoXLM-base · XLM-RoBERTa-base · mBERT · DistilBERT",
+         "multilabel head (toxic, spam) · BCE with pos_weight",
+         "batch 16 · max 256 tokens · LR 2 × 10⁻⁵ (Distil 3 × 10⁻⁵)",
+         "max 10 epochs · best validation loss · early stopping (patience 2)",
+         "same split, same text cleaning, same evaluation"],
+        fill=GREEN, ts=12.5, ls=10.8)
+    box(s, 850, 50, 230, 100, "Validation thresholds",
+        ["per label, chosen by maximum F1",
+         "InfoXLM: toxic 0.7199 · spam 0.7627",
+         "stored as metadata only"],
+        fill=ORANGE, ts=12.5, ls=10.8)
+
+    box(s, 40, 216, 250, 116, "Serving thresholds",
+        ["toxic review 0.68 · hide 0.91",
+         "spam review 0.50 · hide 0.83",
+         "spam review clamped from 0.30 to 0.50",
+         "default policy: 0.60 / 0.95"],
+        fill=ORANGE, ts=12.5, ls=10.5)
+    box(s, 360, 216, 430, 116, "Test comparison and selection rule",
+        ["test macro F1 → weaker-language macro F1 → toxic F1",
+         "→ toxic ROC-AUC → training time",
+         "InfoXLM-base: macro F1 0.9517 · toxic 0.9384 · spam 0.9651",
+         "second model 0.9421 · gap 0.0096 · no tie-breaker needed"],
+        fill=PURPLE, ts=12.5, ls=10.6)
+    box(s, 850, 216, 230, 116, "Probability calibration",
+        ["temperature scaling on validation logits",
+         "InfoXLM: T = 1.7135 toxic · 1.9733 spam",
+         "ECE falls: toxic 0.0635 → 0.0271",
+         "spam 0.082 → 0.065"],
+        fill=YELLOW, ts=12.5, ls=10.3)
+
+    box(s, 40, 390, 470, 112, "Selected model — InfoXLM-base",
+        ["version 2026-12-18-infoxlm-base-v2",
+         "calibrated probabilities + two-label head",
+         "trained on 98,700 rows; best epoch 5, val loss 0.1460",
+         "training time 362.3 minutes on a Kaggle GPU"],
+        fill=GREEN, ts=13, ls=10.8)
+    box(s, 560, 390, 250, 112, "Export and parity check",
+        ["HF model + tokenizer + model_meta.json",
+         "calibration_report.json",
+         "max absolute logit difference 0.0000187",
+         "between export and served model"],
+        fill=BLUE, ts=12.5, ls=10.8)
+    box(s, 850, 390, 230, 112, "Served system",
+        ["worker loads model once on GPU / CPU",
+         "new tenant policies seeded with the",
+         "calibrated thresholds",
+         "offline evaluation uses default policy"],
+        fill=PINK, ts=12.5, ls=10.6)
+
+    arrow(s, [(290, 100), (360, 100)], "train", lx=325, ly=93)
+    arrow(s, [(790, 100), (850, 100)], "logits", lx=820, ly=93)
+    arrow(s, [(720, 168), (720, 188), (965, 188), (965, 216)],
+          "fit on validation logits", lx=845, ly=182)
+    arrow(s, [(850, 274), (790, 274)])
+    arrow(s, [(575, 332), (575, 360), (275, 360), (275, 390)],
+          "selected model", lx=420, ly=354)
+    arrow(s, [(510, 446), (560, 446)])
+    arrow(s, [(810, 446), (850, 446)])
+
+    s.text(40, 540,
+           "The test split is used only for the final comparison and reporting; thresholds and calibration come from the validation split.",
+           size=11, fill="#4B5563")
+    s.text(40, 562,
+           "All four models use the same split and training pipeline. Only InfoXLM-base is exported and served in this report.",
+           size=11, fill="#4B5563")
+    s.text(40, 584,
+           "Default policy thresholds (0.60 / 0.95) are used for the offline evaluation in Chapter 4; new tenants start from the calibrated thresholds.",
+           size=11, fill="#4B5563")
+    save("training_calibration", s.render(defs()))
+
+
+# ---------------------------------------------------------------------------
+# Figure 3.11 in the chapter: API groups and screen map
+# ---------------------------------------------------------------------------
+
+def queue_failure_flow() -> None:
+    W, H = 1100, 850
+    s = SVG(W, H)
+
+    # A. event queue
+    s.rect(30, 24, 1040, 344, fill="#F7FAF7", stroke="#7FB58B", sw=1.2)
+    s.text(44, 48, "A. Event queue — pipeline_loop", size=13.5, weight="bold")
+    box(s, 70, 96, 170, 64, "queued", ["waiting for a claim"], fill=BLUE, ts=13)
+    box(s, 300, 96, 220, 64, "processing", ["claimed by one worker"], fill=YELLOW, ts=13)
+    box(s, 620, 96, 180, 64, "done", ["decision persisted"], fill=GREEN, ts=13)
+    box(s, 890, 96, 160, 64, "failed", ["attempts ≥ 3"], fill=ORANGE, ts=13)
+
+    box(s, 70, 232, 440, 100, "Model error inside a batch",
+        ["a model error removes scores for all surviving events in the batch",
+         "phone/URL evidence → REVIEW (degraded_no_model); decisions still persisted"],
+        fill=GREY, ts=11.8, ls=10.3)
+    box(s, 620, 210, 430, 112, "Claim rule",
+        ["queued, or processing with locked_at older than 2 minutes",
+         "oldest received_at first · FOR UPDATE SKIP LOCKED",
+         "limit batch size 32 · idle sleep 200 ms"],
+        fill=BLUE, ts=11.8, ls=10.5)
+
+    arrow(s, [(240, 128), (300, 128)])
+    s.text(270, 118, "claim batch", size=9.5, anchor="middle")
+    arrow(s, [(520, 128), (620, 128)])
+    s.text(570, 116, "commit per event", size=9.5, anchor="middle")
+    arrow(s, [(340, 160), (340, 232)])
+    s.text(332, 202, "model error", size=9.5, anchor="end")
+    arrow(s, [(480, 160), (480, 178), (970, 178), (970, 160)])
+    s.text(750, 171, "failure and attempts ≥ 3", size=9.3, anchor="middle")
+    arrow(s, [(300, 142), (272, 142), (272, 200), (155, 200), (155, 160)])
+    s.text(214, 192, "failure and attempts < 3", size=9.0, anchor="middle")
+    arrow(s, [(380, 96), (380, 68), (470, 68), (470, 96)], dashed=True)
+    s.text(478, 72, "stale lock older than 2 min is reclaimed", size=9.8, anchor="start")
+    s.text(44, 356,
+           "A worker crash leaves status processing; the lock timeout lets another worker claim the batch again.",
+           size=10.5, fill="#4B5563")
+
+    # B. action outbox
+    s.rect(30, 386, 1040, 236, fill="#FFF9F5", stroke="#D98E2B", sw=1.2)
+    s.text(44, 410, "B. Action outbox — actions_loop", size=13.5, weight="bold")
+    box(s, 70, 456, 200, 60, "pending", ["next_attempt_at due"], fill=BLUE, ts=12.5)
+    box(s, 420, 456, 240, 60, "done", ["visibility updated on success"], fill=GREEN, ts=12.5)
+    box(s, 820, 456, 190, 60, "failed", ["final error stored"], fill=ORANGE, ts=12.5)
+    arrow(s, [(270, 486), (420, 486)], "adapter succeeds", lx=345, ly=478)
+    arrow(s, [(135, 456), (135, 432), (235, 432), (235, 456)])
+    s.text(248, 436,
+           "retryable error and attempts < 5: backoff 30 s, 2 min, 10 min, 1 h",
+           size=10.2)
+    arrow(s, [(170, 516), (170, 566), (900, 566), (900, 516)],
+          "final failure or attempts ≥ 5", lx=535, ly=560)
+    s.text(44, 602,
+           "A pending hide cancelled by a matching keep override becomes done with last_error 'cancelled by moderator keep' before any store call.",
+           size=10.4, fill="#4B5563")
+
+    # C. poller health
+    s.rect(30, 642, 1040, 156, fill="#F7F8FC", stroke="#8C96A5", sw=1.2)
+    s.text(44, 666, "C. Store channel health — poller_loop", size=13.5, weight="bold")
+    box(s, 70, 692, 220, 58, "channel active", ["polled every 15 s by default"], fill=GREEN, ts=12.5)
+    box(s, 450, 692, 260, 58, "channel paused (status error)",
+        ["automatic polling stops for this channel"], fill=ORANGE, ts=12.5, ls=10.5)
+    arrow(s, [(290, 721), (450, 721)], "5 failed polls in a row", lx=370, ly=714, size=9.3)
+    s.text(750, 710, "Generic webhook retries run in the action outbox;", size=10.4,
+           fill="#4B5563")
+    s.text(750, 728, "poller failures only pause the affected channel.", size=10.4,
+           fill="#4B5563")
+    s.text(750, 746, "A healthy channel keeps its own schedule.", size=10.4,
+           fill="#4B5563")
+    s.text(44, 830,
+           "Every failure path keeps the event or action recoverable except after the final attempt; the last error is stored for diagnosis.",
+           size=10.8, fill="#4B5563")
+    save("queue_failure_flow", s.render(defs()))
+
+
+def api_screen_map() -> None:
+    W, H = 1120, 790
+    s = SVG(W, H)
+
+    s.rect(30, 30, 525, 716, fill="#F4FAF4", stroke="#4C9A5B", sw=1.3)
+    s.text(46, 56, "API process — 10 endpoint groups (FastAPI, /v1)", size=14,
+           weight="bold")
+    s.text(46, 75, "JWT for dashboard users; tenant API key for ingestion.", size=11,
+           fill="#4B5563")
+
+    api_groups = [
+        ("Health and authentication", "/health · /v1/auth/login · /v1/auth/me", "public / JWT"),
+        ("Ingestion", "POST /v1/events · POST /v1/events/batch (≤ 100)", "API key"),
+        ("Events and queue", "GET /v1/events · /{id} · GET /v1/queue", "JWT"),
+        ("Feedback", "POST /v1/events/{id}/feedback · POST /v1/queue/bulk", "owner / moderator"),
+        ("Statistics", "GET /v1/stats/overview · GET /v1/stats/layers", "JWT"),
+        ("Policy and rules", "GET / PUT /v1/policy · /simulate · CRUD /v1/rules", "owner; moderator read"),
+        ("Channels and keys", "CRUD /v1/channels · /test · CRUD /v1/api-keys", "owner"),
+        ("Users and tenants", "CRUD /v1/users · GET / POST /v1/tenants", "owner / admin"),
+        ("Audit and dry-run", "POST /v1/audit · GET /{id} · GET /download · POST /v1/dry-run", "owner / moderator"),
+        ("System", "GET /v1/system/model", "owner / admin"),
+    ]
+    for i, (name, endpoints, role) in enumerate(api_groups):
+        y = 94 + i * 63
+        s.rect(46, y, 493, 53, fill="#FFFFFF", stroke="#7FB58B", rx=6, sw=1.1)
+        s.text(58, y + 18, name, size=11.8, weight="bold")
+        s.text(58, y + 35, endpoints, size=9.8, fill="#374151")
+        s.text(528, y + 20, role, size=9.6, fill="#6B7280", anchor="end")
+
+    s.rect(590, 30, 500, 716, fill="#F5F8FD", stroke="#4A7DBD", sw=1.3)
+    s.text(606, 56, "Dashboard — 9 screens + login (React SPA)", size=14, weight="bold")
+    s.text(606, 75, "Navigation is filtered by role; the API enforces the same permissions.",
+           size=11, fill="#4B5563")
+    screens = [
+        ("Login", "all users", "/login", "email + password → JWT"),
+        ("Overview", "owner, moderator", "/", "7-day cards, charts, alerts"),
+        ("Review queue", "owner, moderator", "/queue", "needs-review + auto-hidden, detail drawer"),
+        ("Decisions", "owner, moderator", "/events", "filtered decision log, CSV export"),
+        ("Policy and rules", "owner", "/policy", "mode, thresholds, guards, rules, preview"),
+        ("Audit", "owner, moderator", "/audit", "CSV upload, progress, summary, download"),
+        ("Playground", "owner, moderator", "/playground", "dry-run text with pipeline trace"),
+        ("Integrations", "owner", "/integrations", "channels, test button, API keys"),
+        ("Team", "owner, admin", "/team", "users, add user, tenant creation"),
+        ("System", "owner, admin", "/system", "model status, device, thresholds, queue"),
+    ]
+    for i, (name, roles, route, desc) in enumerate(screens):
+        y = 94 + i * 63
+        s.rect(606, y, 468, 53, fill="#FFFFFF", stroke="#7EA6D6", rx=6, sw=1.1)
+        s.text(618, y + 18, name, size=11.8, weight="bold")
+        s.text(618, y + 35, desc, size=9.8, fill="#374151")
+        s.text(1062, y + 20, roles, size=9.5, fill="#6B7280", anchor="end")
+        s.text(1062, y + 36, route, size=9.3, fill="#9CA3AF", anchor="end")
+
+    # middle arrow
+    arrow(s, [(555, 388), (590, 388)])
+    arrow(s, [(590, 412), (555, 412)])
+    s.text(572, 378, "REST", size=9.5, anchor="middle", fill="#6B7280")
+    s.text(572, 428, "JSON", size=9.5, anchor="middle", fill="#6B7280")
+
+    s.text(40, 766,
+           "The 12 router modules behind these 10 groups are: auth, events, queue, stats, policy, rules, channels, api_keys, users, tenants, audit and system.",
+           size=10.8, fill="#6B7280")
+    save("api_screen_map", s.render(defs()))
+
+
+if __name__ == "__main__":
+    deployment()
+    backend_components()
+    moderation_sequence()
+    pipeline_flow()
+    lifecycle_states()
+    data_pipeline()
+    training_calibration()
+    api_screen_map()
+    queue_failure_flow()

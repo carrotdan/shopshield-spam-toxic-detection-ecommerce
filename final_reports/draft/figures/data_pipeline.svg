@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="790" fill="#FFFFFF"/>
+<rect x="40" y="36" width="300" height="92" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="52" y="59" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">1. Sources (16)</text>
+<text x="52" y="81" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Jigsaw · ViHSD · VOZ-HSD · ViSpamReviews</text>
+<text x="52" y="98" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">ViCTSD · VITHSD (1 row) · ViSFD · ShopeeReviews</text>
+<text x="52" y="115" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">LLM / synthetic / foreign sources · raw rows 343,318</text>
+<rect x="400" y="36" width="300" height="92" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="412" y="59" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">2. Validate and clean</text>
+<text x="412" y="81" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">empty text dropped (3 rows)</text>
+<text x="412" y="98" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">exact duplicate rows removed: 15,807</text>
+<text x="412" y="115" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">conflicting duplicate labels: 1,809 texts</text>
+<rect x="760" y="36" width="320" height="92" rx="8" fill="#EEF0FB" stroke="#5B6BB5" stroke-width="1.4"/>
+<text x="772" y="59" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">3. Normalise labels</text>
+<text x="772" y="81" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">toxic = 1 / spam = 1 per source mapping</text>
+<text x="772" y="98" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">single-task sources: other label = 0</text>
+<text x="772" y="115" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">origin: human · weak · synthetic · llm · unknown</text>
+<rect x="40" y="200" width="300" height="92" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="52" y="223" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">4. Balance classes (before split)</text>
+<text x="52" y="245" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">target 35,645 rows per class</text>
+<text x="52" y="262" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">limited by toxic-only; no both-label rows</text>
+<text x="52" y="279" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">LLMBoth file not available → both = 0</text>
+<rect x="400" y="200" width="300" height="92" rx="8" fill="#FFF7E6" stroke="#C98A1B" stroke-width="1.4"/>
+<text x="412" y="223" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">5. Group-disjoint split</text>
+<text x="412" y="245" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">near-duplicate groups stay in one split</text>
+<text x="412" y="262" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">stratified by label combination; final 80 / 10 / 10</text>
+<text x="412" y="279" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">overlap checks: exact text = 0 · groups = 0</text>
+<rect x="760" y="200" width="320" height="92" rx="8" fill="#FDF0F5" stroke="#B5568B" stroke-width="1.4"/>
+<text x="772" y="223" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">6. Train-only augmentation</text>
+<text x="772" y="245" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">unaccented copies: +16,447 rows</text>
+<text x="772" y="262" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">80 collided with validation / test and dropped</text>
+<text x="772" y="279" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">validation and test are never augmented</text>
+<rect x="40" y="390" width="300" height="96" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="52" y="413" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Test split — 12,339 rows</text>
+<text x="52" y="435" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">clean 4,164 · toxic 4,097 · spam 4,078</text>
+<text x="52" y="452" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Vietnamese 6,454 · English 5,885</text>
+<text x="52" y="469" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">held out from training and threshold choice</text>
+<rect x="400" y="390" width="300" height="96" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="412" y="413" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Validation split — 12,337 rows</text>
+<text x="412" y="435" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">clean 4,164 · toxic 4,095 · spam 4,078</text>
+<text x="412" y="452" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Vietnamese 6,451 · English 5,886</text>
+<text x="412" y="469" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">used for thresholds and calibration</text>
+<rect x="760" y="390" width="320" height="96" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="772" y="413" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Training split — 98,706 rows</text>
+<text x="772" y="435" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">clean 33,308 · toxic 32,776 · spam 32,622</text>
+<text x="772" y="452" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Vietnamese 51,623 · English 47,083</text>
+<text x="772" y="469" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">training history uses 98,700 rows</text>
+<path d="M 340,82 L 400,82" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 700,82 L 760,82" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 920,128 L 920,164 L 190,164 L 190,200" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="495.4" y="147.5" width="119.2" height="15.5" fill="#FFFFFF"/>
+<text x="555" y="158" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">after de-duplication</text>
+<path d="M 340,246 L 400,246" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 700,246 L 760,246" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 400,250 L 370,250 L 370,350 L 190,350 L 190,390" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="264.1" y="333.5" width="31.8" height="15.5" fill="#FFFFFF"/>
+<text x="280" y="344" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">test</text>
+<path d="M 540,292 L 540,390" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="546.0" y="334.5" width="64.6" height="15.5" fill="#FFFFFF"/>
+<text x="546" y="345" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">validation</text>
+<path d="M 920,292 L 920,390" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="926.0" y="334.5" width="113.7" height="15.5" fill="#FFFFFF"/>
+<text x="926" y="345" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">train, then augment</text>
+<rect x="40" y="530" width="1040" height="230" rx="8" fill="#FAFAFB" stroke="#C9D1DB" stroke-width="1.1"/>
+<text x="56" y="556" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Shares and rules after the split</text>
+<text x="56" y="584" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">• Each split is close to one third clean, one third toxic-only and one third spam-only; no row carries both labels.</text>
+<text x="56" y="608" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">• Clean and spam are split about 50/50 between Vietnamese and English; Vietnamese toxic-only is slightly prioritised (50.8% of toxic-only).</text>
+<text x="56" y="632" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">• VOZ-HSD weak labels are capped at 50% of Vietnamese toxic-only rows: 7,749 of 11,062 rows kept.</text>
+<text x="56" y="656" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">• VITHSD overlaps ViHSD heavily (10,000 of 10,001 rows); priority de-duplication keeps ViHSD labels and 1 VITHSD row.</text>
+<text x="56" y="680" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">• Language-model rows pass a heuristic quality filter: ViSpamLLM 9,609 / 10,000 and ViHamLLM 9,575 / 10,011 rows kept.</text>
+<text x="56" y="704" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">• Source label conventions: ViHSD toxic only; ViSpamReviews spam only; ViSFD, ShopeeReviews and AmazonReviews clean.</text>
+<text x="56" y="728" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">• The test set is not augmented. Its clean rows include many foreign and synthetic texts, so Chapter 4 reports the Vietnamese headline separately.</text>
+</svg>

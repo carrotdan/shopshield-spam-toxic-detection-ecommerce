@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1030" viewBox="0 0 1120 1030">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="1030" fill="#FFFFFF"/>
+<rect x="70" y="36" width="330" height="54" rx="8" fill="#F5F7FA" stroke="#8C96A5" stroke-width="1.4"/>
+<text x="82" y="59" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Event claimed by pipeline_loop</text>
+<text x="82" y="81" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">queued, or processing for more than 2 minutes</text>
+<rect x="70" y="126" width="330" height="86" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="82" y="149" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">L0 — Normalise</text>
+<text x="82" y="171" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">model text: HTML strip · NFKC · whitespace · cap 3,000</text>
+<text x="82" y="188" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">rule text: folds diacritics, de-obfuscates, leet/teen-code</text>
+<text x="82" y="205" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">outputs: hashes, empty-text flag, two text views</text>
+<rect x="70" y="252" width="330" height="58" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="82" y="275" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Moderator override for norm_hash?</text>
+<text x="82" y="297" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">keep or hide verdict saved by a moderator</text>
+<rect x="70" y="348" width="330" height="60" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="82" y="371" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Exact-text cache hit?</text>
+<text x="82" y="393" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">same text, policy and model version · 7 days · non-shadow</text>
+<rect x="70" y="448" width="330" height="92" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="82" y="471" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">L1 — Rules and evidence</text>
+<text x="82" y="493" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">contact evidence: phone · URL · keyword</text>
+<text x="82" y="510" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">tenant whitelist removes contact evidence</text>
+<text x="82" y="527" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">blacklist HIDE short-circuits the pipeline</text>
+<rect x="70" y="580" width="330" height="76" rx="8" fill="#FFF7E6" stroke="#C98A1B" stroke-width="1.4"/>
+<text x="82" y="603" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">L1.5 — Duplicate and burst</text>
+<text x="82" y="625" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">SimHash near-duplicate (bands, Hamming ≤ 3, 30 days)</text>
+<text x="82" y="642" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">burst: author has 3+ events in 10 min (including this)</text>
+<rect x="70" y="696" width="330" height="76" rx="8" fill="#FDF0F5" stroke="#B5568B" stroke-width="1.4"/>
+<text x="82" y="719" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">L2 — Model batch</text>
+<text x="82" y="741" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">InfoXLM-base on survivors · sub-batch 16 · fp16 on CUDA</text>
+<text x="82" y="758" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">calibrated p_toxic and p_spam; model error → no scores</text>
+<rect x="70" y="812" width="330" height="104" rx="8" fill="#EEF0FB" stroke="#5B6BB5" stroke-width="1.4"/>
+<text x="82" y="835" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">decide() — pure decision function</text>
+<text x="82" y="857" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">policy thresholds adjusted by evidence, then floors</text>
+<text x="82" y="874" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">p ≥ hide → HIDE signal · p ≥ review → REVIEW signal</text>
+<text x="82" y="891" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">burst / near-dup upgrade · low-rating and review-only guards</text>
+<text x="82" y="908" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">result: decision, labels, reasons, thresholds, layer</text>
+<rect x="470" y="116" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
+<text x="482" y="137" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Text is empty → APPROVE · l0_empty</text>
+<text x="482" y="155" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">the model is never called</text>
+<rect x="470" y="242" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
+<text x="482" y="263" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Override → APPROVE or HIDE · l1_memory</text>
+<text x="482" y="281" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">keep / hide result reused</text>
+<rect x="470" y="336" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
+<text x="482" y="357" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Cache hit → reuse stored decision · l1_memory</text>
+<text x="482" y="375" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">no rules and no model call</text>
+<rect x="470" y="436" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
+<text x="482" y="457" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Blacklist HIDE → HIDE · l1_rules</text>
+<text x="482" y="475" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">skips near-dup and model</text>
+<rect x="470" y="566" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
+<text x="482" y="587" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Model unavailable → no scores</text>
+<text x="482" y="605" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">phone/URL (if enabled) → REVIEW (degraded_no_model)</text>
+<path d="M 400,163 L 470,143" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 400,281 L 470,269" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 400,378 L 470,363" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 400,494 L 470,463" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 400,734 L 470,593" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="830" y="126" width="272" height="330" rx="7" fill="#F8F9FC" stroke="#8C96A5" stroke-width="1.1"/>
+<text x="842" y="149" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Evidence adjustments</text>
+<text x="842" y="170.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">phone/URL (not whitelisted):</text>
+<text x="842" y="185.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">  spam review −0.30 · hide −0.10</text>
+<text x="842" y="201.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">soft toxic lexicon hit:</text>
+<text x="842" y="216.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">  toxic review −0.30</text>
+<text x="842" y="232.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">floors: review ≥ 0.20 · hide ≥ 0.80</text>
+<text x="842" y="247.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">if hide ≤ review: hide = min(0.999, review+0.05)</text>
+<text x="842" y="263.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937"></text>
+<text x="842" y="278.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Combination rules:</text>
+<text x="842" y="294.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">burst upgrades to HIDE when spam</text>
+<text x="842" y="309.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">severity ≥ REVIEW; near-dup upgrades</text>
+<text x="842" y="325.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">to HIDE if the neighbour was confirmed</text>
+<text x="842" y="340.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">or spam severity ≥ REVIEW</text>
+<text x="842" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937"></text>
+<text x="842" y="371.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Guards:</text>
+<text x="842" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">low rating ≤ 2 with only model_toxic</text>
+<text x="842" y="402.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">and p_toxic &lt; 0.99 → REVIEW</text>
+<text x="842" y="418.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">mode review_only: HIDE → REVIEW</text>
+<text x="842" y="433.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">mode shadow: store only, no action</text>
+<rect x="830" y="478" width="272" height="132" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="842" y="501" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Outputs</text>
+<text x="842" y="523" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">APPROVE: visible, no queue</text>
+<text x="842" y="540" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">REVIEW: visible, in moderator queue</text>
+<text x="842" y="557" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">HIDE: stored; active store channel queues</text>
+<text x="842" y="574" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">a reversible outbox hide action</text>
+<text x="842" y="591" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Labels: toxic, spam, both or none</text>
+<rect x="70" y="928" width="220" height="54" rx="7" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.3"/>
+<text x="180" y="951" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">APPROVE</text>
+<text x="180" y="969" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4B5563">clean · visible</text>
+<rect x="325" y="928" width="220" height="54" rx="7" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.3"/>
+<text x="435" y="951" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">REVIEW</text>
+<text x="435" y="969" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4B5563">in moderator queue · visible</text>
+<rect x="580" y="928" width="220" height="54" rx="7" fill="#FDF0F5" stroke="#B5568B" stroke-width="1.3"/>
+<text x="690" y="951" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">HIDE</text>
+<text x="690" y="969" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4B5563">reversible store hide (active mode)</text>
+<path d="M 150,916 L 170,928" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 235,916 L 420,928" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 300,916 L 650,928" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="840" y="958" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Persist one transaction per event:</text>
+<text x="840" y="975" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">decision · event state · action/signature (HIDE)</text>
+<text x="840" y="991" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">explanations only for REVIEW / HIDE</text>
+<path d="M 805,955 L 830,955" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<path d="M 235,90 L 235,126" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 235,212 L 235,252" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 235,310 L 235,348" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 235,408 L 235,448" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 235,540 L 235,580" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 235,656 L 235,696" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 235,772 L 235,812" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="40" y="1005" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#6B7280">Shadow mode stores the decision with shadow = true and creates no external action. Review-only mode downgrades every HIDE to REVIEW.</text>
+</svg>

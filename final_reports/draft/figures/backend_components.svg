@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="760" fill="#FFFFFF"/>
+<rect x="30" y="30" width="490" height="300" rx="8" fill="#F2F9F2" stroke="#4C9A5B" stroke-width="1.4"/>
+<text x="46" y="53" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">API process — FastAPI (uvicorn)</text>
+<text x="46" y="70" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">Handles HTTP requests and configuration. Does not load the model.</text>
+<rect x="46" y="88" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="117" y="113" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Auth</text>
+<rect x="198" y="88" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="269" y="113" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Events &amp; batch</text>
+<rect x="350" y="88" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="421" y="113" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Queue &amp; feedback</text>
+<rect x="46" y="140" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="117" y="165" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Stats</text>
+<rect x="198" y="140" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="269" y="165" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Policy</text>
+<rect x="350" y="140" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="421" y="165" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Rules</text>
+<rect x="46" y="192" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="117" y="217" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Channels</text>
+<rect x="198" y="192" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="269" y="217" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">API keys</text>
+<rect x="350" y="192" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="421" y="217" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Users</text>
+<rect x="46" y="244" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="117" y="269" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Tenants</text>
+<rect x="198" y="244" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="269" y="269" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">Audit &amp; dry-run</text>
+<rect x="350" y="244" width="142" height="40" rx="6" fill="#FFFFFF" stroke="#7FB58B" stroke-width="1.1"/>
+<text x="421" y="269" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1f2937">System</text>
+<rect x="30" y="350" width="490" height="62" rx="8" fill="#F5F7FA" stroke="#8C96A5" stroke-width="1.4"/>
+<text x="42" y="373" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Core modules</text>
+<text x="42" y="395" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">config · security (JWT, Argon2id, API keys) · logging · rate limit · errors</text>
+<rect x="30" y="445" width="490" height="160" rx="8" fill="#EEF0FB" stroke="#5B6BB5" stroke-width="1.4"/>
+<text x="42" y="468" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Database layer — PostgreSQL 16 (SQLAlchemy models)</text>
+<text x="42" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">events (queue) · decisions · actions (outbox) · feedback</text>
+<text x="42" y="507" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">overrides · spam_signatures · audit_jobs · audit_items · audit_log</text>
+<text x="42" y="524" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">tenants · users · api_keys · channels · rules</text>
+<text x="42" y="541" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">tenant-scoped queries; row-level locks for the queue</text>
+<rect x="560" y="30" width="490" height="300" rx="8" fill="#FDF3F8" stroke="#B5568B" stroke-width="1.4"/>
+<text x="576" y="53" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Worker process — python -m app.worker</text>
+<text x="576" y="70" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">One process runs five asyncio loops; the model is loaded once.</text>
+<rect x="576" y="86" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
+<text x="588" y="102" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">pipeline_loop</text>
+<text x="588" y="117" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">claims events, runs the pipeline, persists decisions</text>
+<rect x="576" y="132" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
+<text x="588" y="148" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">jobs_loop</text>
+<text x="588" y="163" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">dry-run traces and CSV audit jobs through the shared preview</text>
+<rect x="576" y="178" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
+<text x="588" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">poller_loop</text>
+<text x="588" y="209" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">polls active store channels every 15 s by default</text>
+<rect x="576" y="224" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
+<text x="588" y="240" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">actions_loop</text>
+<text x="588" y="255" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">executes the outbox: hide / restore with backoff</text>
+<rect x="576" y="270" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
+<text x="588" y="286" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">retention_loop</text>
+<text x="588" y="301" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">daily: clears old review text and old audit items</text>
+<rect x="560" y="360" width="240" height="150" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
+<text x="572" y="383" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Moderation core</text>
+<text x="572" y="405" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">normalise (model + rule views)</text>
+<text x="572" y="422" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">rules and evidence</text>
+<text x="572" y="439" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">overrides, exact cache, SimHash</text>
+<text x="572" y="456" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">burst count</text>
+<text x="572" y="473" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">decide() — pure function</text>
+<text x="572" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">pipeline: plan, batch, persist</text>
+<rect x="820" y="360" width="230" height="150" rx="8" fill="#FFF7E6" stroke="#C98A1B" stroke-width="1.4"/>
+<text x="832" y="383" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">ML layer</text>
+<text x="832" y="405" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">ModelBackend</text>
+<text x="832" y="422" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">torch backend (InfoXLM)</text>
+<text x="832" y="439" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">dummy backend (dev / tests)</text>
+<text x="832" y="456" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">model metadata / versions</text>
+<text x="832" y="473" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">temperature calibration</text>
+<text x="832" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">word-occlusion explanation</text>
+<rect x="560" y="535" width="490" height="120" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
+<text x="572" y="558" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Integration layer — used by poller_loop and actions_loop</text>
+<text x="572" y="580" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">WooCommerce adapter: poll reviews, hide = status hold, restore = approved</text>
+<text x="572" y="597" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Generic API adapter: signed webhook for hide / restore</text>
+<text x="572" y="614" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Simulator channel: decisions only, no external actions</text>
+<text x="572" y="631" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Poller helpers · actions outbox execution</text>
+<path d="M 275,330 L 275,350" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="280.0" y="333.5" width="37.3" height="15.5" fill="#FFFFFF"/>
+<text x="280" y="344" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">calls</text>
+<path d="M 275,412 L 275,445" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="280.0" y="421.5" width="30.0" height="15.5" fill="#FFFFFF"/>
+<text x="280" y="432" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">SQL</text>
+<path d="M 680,330 L 680,360" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="612.2" y="337.5" width="135.6" height="15.5" fill="#FFFFFF"/>
+<text x="680" y="348" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">pipeline and jobs loops</text>
+<path d="M 800,470 L 820,470" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 560,600 L 540,600 L 540,570 L 520,570" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="30" y="650" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">Shared modules: config, security, logging, errors and database models.</text>
+<text x="30" y="672" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">The API never loads the model. Only the worker runs moderation, polling, external actions and retention.</text>
+<text x="30" y="694" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A slow model therefore cannot block API responses; the worker and API communicate only through PostgreSQL.</text>
+</svg>
