@@ -40,22 +40,22 @@
 <text x="42" y="524" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">tenants · users · api_keys · channels · rules</text>
 <text x="42" y="541" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">tenant-scoped queries; row-level locks for the queue</text>
 <rect x="560" y="30" width="490" height="300" rx="8" fill="#FDF3F8" stroke="#B5568B" stroke-width="1.4"/>
-<text x="576" y="53" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Worker process — python -m app.worker</text>
+<text x="576" y="53" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Worker process — five asyncio loops</text>
 <text x="576" y="70" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">One process runs five asyncio loops; the model is loaded once.</text>
 <rect x="576" y="86" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="588" y="102" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">pipeline_loop</text>
+<text x="588" y="102" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Pipeline loop</text>
 <text x="588" y="117" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">claims events, runs the pipeline, persists decisions</text>
 <rect x="576" y="132" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="588" y="148" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">jobs_loop</text>
+<text x="588" y="148" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Jobs loop</text>
 <text x="588" y="163" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">dry-run traces and CSV audit jobs through the shared preview</text>
 <rect x="576" y="178" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="588" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">poller_loop</text>
+<text x="588" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Poller loop</text>
 <text x="588" y="209" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">polls active store channels every 15 s by default</text>
 <rect x="576" y="224" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="588" y="240" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">actions_loop</text>
+<text x="588" y="240" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Actions loop</text>
 <text x="588" y="255" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">executes the outbox: hide / restore with backoff</text>
 <rect x="576" y="270" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="588" y="286" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">retention_loop</text>
+<text x="588" y="286" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Retention loop</text>
 <text x="588" y="301" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">daily: clears old review text and old audit items</text>
 <rect x="560" y="360" width="240" height="150" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
 <text x="572" y="383" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Moderation core</text>
@@ -63,18 +63,18 @@
 <text x="572" y="422" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">rules and evidence</text>
 <text x="572" y="439" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">overrides, exact cache, SimHash</text>
 <text x="572" y="456" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">burst count</text>
-<text x="572" y="473" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">decide() — pure function</text>
+<text x="572" y="473" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">decision function — pure</text>
 <text x="572" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">pipeline: plan, batch, persist</text>
 <rect x="820" y="360" width="230" height="150" rx="8" fill="#FFF7E6" stroke="#C98A1B" stroke-width="1.4"/>
 <text x="832" y="383" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">ML layer</text>
-<text x="832" y="405" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">ModelBackend</text>
-<text x="832" y="422" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">torch backend (InfoXLM)</text>
+<text x="832" y="405" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">model backend interface</text>
+<text x="832" y="422" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">PyTorch backend (InfoXLM)</text>
 <text x="832" y="439" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">dummy backend (dev / tests)</text>
 <text x="832" y="456" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">model metadata / versions</text>
 <text x="832" y="473" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">temperature calibration</text>
 <text x="832" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">word-occlusion explanation</text>
 <rect x="560" y="535" width="490" height="120" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
-<text x="572" y="558" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Integration layer — used by poller_loop and actions_loop</text>
+<text x="572" y="558" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Integration layer — used by poller and actions loops</text>
 <text x="572" y="580" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">WooCommerce adapter: poll reviews, hide = status hold, restore = approved</text>
 <text x="572" y="597" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Generic API adapter: signed webhook for hide / restore</text>
 <text x="572" y="614" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Simulator channel: decisions only, no external actions</text>

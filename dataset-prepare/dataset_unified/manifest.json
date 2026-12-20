@@ -1,0 +1,320 @@
+{
+  "mode": "balanced",
+  "seed": 42,
+  "target_total": 200000,
+  "class_target": 35645,
+  "llm_both_plan": {
+    "vi": 4000,
+    "en": 4000
+  },
+  "llm_both_loaded": false,
+  "llm_both_selected": {
+    "vi/both": 0,
+    "en/both": 0
+  },
+  "llm_both_files": [],
+  "split_ratio_target": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "train_ratio": 0.8,
+  "val_ratio": 0.1,
+  "test_ratio": 0.1,
+  "raw_rows": 343318,
+  "empty_dropped": 3,
+  "dedup_removed": 15807,
+  "label_conflicts_among_duplicates": 1809,
+  "leak_checks": {
+    "train_val_group_overlap": 0,
+    "train_test_group_overlap": 0,
+    "val_test_group_overlap": 0
+  },
+  "exact_overlap_checks": {
+    "train_val_exact_text_overlap": 0,
+    "train_test_exact_text_overlap": 0,
+    "val_test_exact_text_overlap": 0
+  },
+  "outputs": {
+    "train": 98706,
+    "val": 12337,
+    "test": 12339
+  },
+  "output_ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "vihsd_toxic_train_oversample": {
+    "repeat": 1,
+    "before": 3951,
+    "added": 0,
+    "after": 3951
+  },
+  "unaccented_augmentation": {
+    "ratio": 0.5,
+    "seed": 42,
+    "vi_train_rows": 35176,
+    "sampled": 17588,
+    "created": 16529,
+    "dropped_duplicate_text": 2,
+    "dropped_val_test_leak": 80,
+    "added": 16447,
+    "skipped_already_unaccented": 1059
+  },
+  "current_total_main_splits": 123382,
+  "planned_total_after_both": 131382,
+  "remaining_to_target_after_both": 68618,
+  "targets": {
+    "vi/toxic_only": 15498,
+    "en/toxic_only": 20147,
+    "vi/clean": 17822,
+    "en/clean": 17823,
+    "vi/spam_only": 14761,
+    "en/spam_only": 20884,
+    "vi/both": 0,
+    "en/both": 0
+  },
+  "balance_report": {
+    "vi/clean": {
+      "available": 83567,
+      "target": 17822,
+      "train_base": 13059,
+      "train": 19050,
+      "val": 2381,
+      "test": 2382
+    },
+    "vi/toxic_only": {
+      "available": 15498,
+      "target": 15498,
+      "train_base": 11335,
+      "train": 16658,
+      "val": 2081,
+      "test": 2082
+    },
+    "vi/spam_only": {
+      "available": 14761,
+      "target": 14761,
+      "train_base": 10782,
+      "train": 15915,
+      "val": 1989,
+      "test": 1990
+    },
+    "vi/both": {
+      "available": 0,
+      "target": 0,
+      "train_base": 0,
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "en/clean": {
+      "available": 124504,
+      "target": 17823,
+      "train_base": 14258,
+      "train": 14258,
+      "val": 1783,
+      "test": 1782
+    },
+    "en/toxic_only": {
+      "available": 59511,
+      "target": 20147,
+      "train_base": 16118,
+      "train": 16118,
+      "val": 2014,
+      "test": 2015
+    },
+    "en/spam_only": {
+      "available": 26354,
+      "target": 20884,
+      "train_base": 16707,
+      "train": 16707,
+      "val": 2089,
+      "test": 2088
+    },
+    "en/both": {
+      "available": 0,
+      "target": 0,
+      "train_base": 0,
+      "train": 0,
+      "val": 0,
+      "test": 0
+    }
+  },
+  "split_class_counts": {
+    "train": {
+      "clean": 33308,
+      "toxic_only": 32776,
+      "spam_only": 32622
+    },
+    "val": {
+      "clean": 4164,
+      "toxic_only": 4095,
+      "spam_only": 4078
+    },
+    "test": {
+      "clean": 4164,
+      "toxic_only": 4097,
+      "spam_only": 4078
+    }
+  },
+  "split_lang_counts": {
+    "train": {
+      "vi": 51623,
+      "en": 47083
+    },
+    "val": {
+      "vi": 6451,
+      "en": 5886
+    },
+    "test": {
+      "vi": 6454,
+      "en": 5885
+    }
+  },
+  "llm_filter_stats": {
+    "ViSpamLLM": {
+      "before": 10000,
+      "removed": 391,
+      "kept": 9609
+    },
+    "ViHamLLM": {
+      "before": 10011,
+      "removed": 436,
+      "kept": 9575
+    }
+  },
+  "extra_stats": {
+    "llm_both_loaded": false,
+    "llm_both_files": [],
+    "FakeReviews_raw_rows": 40424,
+    "FakeReviews_raw_spam": 20212,
+    "voz_cap": {
+      "max_share": 0.5,
+      "non_voz_vi_toxic": 7749,
+      "voz_vi_toxic_raw": 11062,
+      "voz_kept": 7749,
+      "voz_dropped": 3313
+    },
+    "vi_toxic_priority": {
+      "en_to_vi_ratio": 1.3,
+      "vi_toxic_available": 15498,
+      "en_toxic_available": 59511,
+      "vi_toxic_take": 15498,
+      "en_toxic_take": 20147,
+      "vi_share_in_toxic_only": 0.4348,
+      "final_vi_toxic_only": 20821,
+      "final_en_toxic_only": 20147,
+      "final_vi_share_in_toxic_only": 0.5082
+    },
+    "cross_stratum_groups": 8,
+    "split_iterations": [
+      {
+        "iter": 0,
+        "ratios": {
+          "train": 0.8288,
+          "val": 0.0856,
+          "test": 0.0856
+        },
+        "max_a_shift": 0.489
+      },
+      {
+        "iter": 1,
+        "ratios": {
+          "train": 0.8,
+          "val": 0.1,
+          "test": 0.1
+        },
+        "max_a_shift": 0.0064
+      },
+      {
+        "iter": 2,
+        "ratios": {
+          "train": 0.8,
+          "val": 0.1,
+          "test": 0.1
+        },
+        "max_a_shift": 0.0005
+      }
+    ],
+    "aug_factor_by_stratum": {
+      "en|clean": 0.0,
+      "en|spam_only": 0.0,
+      "en|toxic_only": 0.0,
+      "vi|clean": 0.4588,
+      "vi|spam_only": 0.4761,
+      "vi|toxic_only|nonvoz": 0.4436,
+      "vi|toxic_only|voz": 0.4958
+    }
+  },
+  "source_counts_train": {
+    "Jigsaw": 21163,
+    "FakeReviews": 14660,
+    "ViSpamLLM": 10590,
+    "ViHSD": 9664,
+    "VOZ-HSD": 8438,
+    "ViSpamReviews": 8427,
+    "Deysi": 5855,
+    "ViCTSD": 3604,
+    "AmazonReviews": 3524,
+    "ViSFD": 2658,
+    "vne_dataset": 2639,
+    "ViHamLLM": 2530,
+    "ShopeeReviews": 2470,
+    "SMSSpam": 1881,
+    "ShopeeReviewsUnaccented": 602,
+    "VITHSD": 1
+  },
+  "source_counts_val": {
+    "Jigsaw": 2692,
+    "FakeReviews": 1827,
+    "ViSpamLLM": 1313,
+    "ViHSD": 1256,
+    "VOZ-HSD": 1054,
+    "ViSpamReviews": 1031,
+    "Deysi": 736,
+    "ViCTSD": 415,
+    "AmazonReviews": 400,
+    "vne_dataset": 360,
+    "ViSFD": 328,
+    "ShopeeReviews": 306,
+    "ViHamLLM": 278,
+    "SMSSpam": 231,
+    "ShopeeReviewsUnaccented": 110
+  },
+  "source_counts_test": {
+    "Jigsaw": 2688,
+    "FakeReviews": 1831,
+    "ViSpamLLM": 1254,
+    "ViHSD": 1223,
+    "ViSpamReviews": 1107,
+    "VOZ-HSD": 1054,
+    "Deysi": 715,
+    "AmazonReviews": 431,
+    "ViCTSD": 426,
+    "ViSFD": 339,
+    "vne_dataset": 324,
+    "ViHamLLM": 312,
+    "ShopeeReviews": 277,
+    "SMSSpam": 220,
+    "ShopeeReviewsUnaccented": 138
+  },
+  "label_mapping": {
+    "ViCTSD": "toxic = Toxicity >= 1; spam = 0",
+    "VIHSD": "toxic = label_id in {1,2} (subtype offensive/toxic); spam = 0",
+    "VITHSD": "toxic = max(5 aspects) >= 2 (mostly duplicate of VIHSD); spam = 0",
+    "VOZ-HSD": "toxic = labels == 1, weak label, capped at 50% of vi toxic_only; spam = 0",
+    "vne_dataset": "toxic = label == 'toxic' (synthetic-style); spam = 0",
+    "ViSpamReviews": "spam = Label != 0 (subtype type_<SpamLabel>); toxic = 0",
+    "ViSFD": "clean; toxic = 0, spam = 0",
+    "ShopeeReviews/ShopeeReviewsUnaccented": "clean; toxic = 0, spam = 0",
+    "AmazonReviews": "clean (class is sentiment, not spam); toxic = 0, spam = 0",
+    "Jigsaw": "toxic = target >= 0.5 (subtype from 5 subtype cols >= 0.5); spam = 0",
+    "Deysi": "spam = label == spam; toxic = 0",
+    "SMSSpam": "spam = label == 1; toxic = 0",
+    "ViSpamLLM": "LLM-generated, filtered; spam = label == spam; toxic = 0",
+    "ViHamLLM": "LLM-generated, filtered; clean; toxic = 0, spam = 0",
+    "FakeReviews": "Flowerly modern-fake-reviews (base) Amazon product reviews: label CG = fake review/spam (origin llm), OR = real review/clean (origin human); toxic = 0",
+    "LLMBoth": "LLM-generated `both` (toxic = 1, spam = 1, origin llm), produced by generate_both_llm.ipynb; filtered by LLM heuristic filter"
+  }
+}

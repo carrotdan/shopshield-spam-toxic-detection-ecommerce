@@ -156,7 +156,7 @@
 | Privacy | Varies | Multi-tenant isolation, hashed author key with tenant salt, text retention (default 90 days), encrypted channel secrets |
 | Pricing model for small shops | Plugin $12–$50/yr; review apps $15–$169/month; listening VND 14M+/month; enterprise quote | **[TO BE DECIDED — no price assumed in this note]** |
 
-**Honest caveats to repeat in Chapters 4–5**: no real user feedback yet; no independent re-evaluation on a separate split yet (split mismatch warning in `reports/eval_2026-12-18.md`); the load test met the p95 ≤ 3 s target at 20 req/s but exceeded it at 50 and 100 req/s for end-to-end latency; competitor info is from public pages and may change.
+**Honest caveats to repeat in Chapters 4–5**: no real user feedback yet; no independent re-evaluation on a separate split yet (split mismatch warning in `reports/eval_2026-12-18.md`); with the deployment override `EXPLAIN_MAX_BACKLOG=50`, the 19 Dec 2026 load test met the p95 ≤ 3 s target at 20, 50 and 100 req/s, but advisory explanations are skipped when the backlog exceeds the guard (the default 200 still misses the target at 50 and 100 req/s); competitor info is from public pages and may change.
 
 ---
 

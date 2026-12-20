@@ -95,19 +95,28 @@ model_file/
 data/*
 !data/.gitkeep
 *.csv
-dataset-prepare/dataset_unified/
 dataset-prepare/en_dataset/
 dataset-prepare/vi_dataset/
-dataset-prepare/model_result/
-dataset-prepare/*.pt
-dataset-prepare/*.bin
-dataset-prepare/*.safetensors
-dataset-prepare/*.npz
-dataset-prepare/*.onnx
-dataset-prepare/*.pkl
-dataset-prepare/*.h5
-dataset-prepare/*.ckpt
-dataset-prepare/*.pth
+
+# dataset-prepare: commit code + dataset_unified + model_result (trừ file nặng)
+!dataset-prepare/*.py
+!dataset-prepare/*.ipynb
+!dataset-prepare/dataset_unified/
+!dataset-prepare/dataset_unified/*.csv
+!dataset-prepare/model_result/
+!dataset-prepare/model_result/*.csv
+!dataset-prepare/model_result/**/*.csv
+
+# file nặng trong model_result (không commit)
+dataset-prepare/model_result/*.bin
+dataset-prepare/model_result/*.safetensors
+dataset-prepare/model_result/*.npz
+dataset-prepare/model_result/*.pt
+dataset-prepare/model_result/*.pth
+dataset-prepare/model_result/*.h5
+dataset-prepare/model_result/*.ckpt
+dataset-prepare/model_result/*.onnx
+dataset-prepare/model_result/export_current_infoxlm-base/
 
 # --- Tài liệu Word ---
 *.docx
@@ -116,8 +125,12 @@ dataset-prepare/*.pth
 # --- Báo cáo tạo sinh (không commit) ---
 reports/
 dataset-prepare/*.md
+!dataset-prepare/dataset_exploration_report.md
 dataset-prepare/*.json
-dataset-prepare/*.ipynb
 
 # --- Freebuff / tool cục bộ ---
 .freebuff/
+
+# thesis docx build scratch output
+final_reports/.build/
+final_reports/__pycache__/

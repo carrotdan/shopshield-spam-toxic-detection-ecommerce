@@ -60,29 +60,29 @@
 <path d="M 500,280 L 500,312" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
 <text x="510" y="302" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">SQL (SQLAlchemy)</text>
 <rect x="80" y="478" width="620" height="208" rx="8" fill="#FDF0F5" stroke="#B5568B" stroke-width="1.3"/>
-<text x="96" y="499" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Worker process (python -m app.worker) — five asyncio loops</text>
+<text x="96" y="499" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Worker process — five asyncio loops</text>
 <rect x="94" y="510" width="592" height="74" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="106" y="529" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">pipeline_loop — claim → L0 → memory/cache → L1 → L1.5 → L2 → decide() → persist per event</text>
+<text x="106" y="529" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Pipeline loop — claim → L0 → memory/cache → L1 → L1.5 → L2 → decision → persist per event</text>
 <text x="106" y="547" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Cheap layers first (empty, override, cache, blacklist) · model batched (dynamic padding, fp16 on CUDA)</text>
 <text x="106" y="565" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Model error → degraded mode (no scores) · failed events retried up to 3 attempts</text>
 <rect x="94" y="592" width="142" height="80" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="103" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">jobs_loop</text>
+<text x="103" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Jobs loop</text>
 <text x="103" y="629" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">dry-run (playground)</text>
 <text x="103" y="646" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">CSV audit jobs</text>
 <rect x="244" y="592" width="142" height="80" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="253" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">poller_loop</text>
+<text x="253" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Poller loop</text>
 <text x="253" y="629" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">poll store every</text>
 <text x="253" y="646" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">15 s (default)</text>
 <rect x="394" y="592" width="142" height="80" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="403" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">actions_loop</text>
+<text x="403" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Actions loop</text>
 <text x="403" y="629" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">outbox hide / restore;</text>
-<text x="403" y="646" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">backoff 30 s → 1 h</text>
+<text x="403" y="646" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">retry backoff 30 s → 1 h</text>
 <rect x="544" y="592" width="142" height="80" rx="6" fill="#FFFFFF" stroke="#D391B3" stroke-width="1.1"/>
-<text x="553" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">retention_loop</text>
+<text x="553" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Retention loop</text>
 <text x="553" y="629" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">daily: null text after</text>
-<text x="553" y="646" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">retention_days (90)</text>
+<text x="553" y="646" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">90 days (default)</text>
 <path d="M 300,450 L 300,478" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
-<text x="308" y="470" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">claim batch (SKIP LOCKED)</text>
+<text x="308" y="470" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">claim unlocked batch</text>
 <path d="M 480,478 L 480,450" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <text x="488" y="470" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">persist decision + action/signature (1 tx)</text>
 <rect x="760" y="478" width="236" height="150" rx="8" fill="#FFF7E6" stroke="#C98A1B" stroke-width="1.3"/>

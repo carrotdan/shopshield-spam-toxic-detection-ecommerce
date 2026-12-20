@@ -254,6 +254,8 @@ def safety_metrics(rows, results) -> dict:
     return {
         "items": len(proxy),
         "basis": "neg_legit" if gold else "proxy (rating<=2, labels 0/unknown)",
+        "hidden": hidden,
+        "reviewed": reviewed,
         "false_hide_rate": _safe_div(hidden, len(proxy)),
         "false_review_rate": _safe_div(reviewed, len(proxy)),
     }
@@ -382,8 +384,26 @@ def render_markdown(summary: dict) -> str:
             f"- review rate (all items): {_pct(summary['headline']['workload']['review_rate'])}",
             "",
         ]
+    safety = summary["headline"]["safety"]
+    lines += ["## 3. Safety on legitimate criticism", ""]
+    if not safety.get("items"):
+        note = safety.get("note") or "no legitimate-criticism rows"
+        lines.append(f"Not measured on this split: {note}.")
+    else:
+        items = safety["items"]
+        basis = safety.get("basis", "unknown")
+        hidden = safety.get("hidden", 0)
+        reviewed = safety.get("reviewed", 0)
+        lines += [
+            f"- basis: {basis}",
+            f"- items: {items}",
+            f"- false-hide rate: {_pct(safety['false_hide_rate'])} "
+            f"({hidden}/{items}; target <= 1%)",
+            f"- false-review rate: {_pct(safety['false_review_rate'])} ({reviewed}/{items})",
+        ]
     lines += [
-        "## 3. By source and robust variant",
+        "",
+        "## 4. By source and robust variant",
         "",
         "| group | items | review rate | toxic auto-hide precision | spam auto-hide precision |",
         "|---|---|---|---|---|",
@@ -407,7 +427,7 @@ def render_markdown(summary: dict) -> str:
     layers = summary["headline"]["layers"]
     lines += [
         "",
-        "## 4. Layer attribution",
+        "## 5. Layer attribution",
         "",
         f"- share resolved before the model: {_pct(layers['share'])}",
         "",
@@ -418,7 +438,7 @@ def render_markdown(summary: dict) -> str:
         lines.append(f"| {layer} | {count} |")
     lines += [
         "",
-        "## 5. Ablation (Vietnamese, real rows)",
+        "## 6. Ablation (Vietnamese, real rows)",
         "",
         "| setup | spam hide precision | spam catch recall | "
         "toxic hide precision | toxic catch recall |",
@@ -436,7 +456,7 @@ def render_markdown(summary: dict) -> str:
         )
     lines += [
         "",
-        "## 6. Error analysis",
+        "## 7. Error analysis",
         "",
         f"- false positives and false negatives per label: `errors_{summary['date']}.csv`",
         "",

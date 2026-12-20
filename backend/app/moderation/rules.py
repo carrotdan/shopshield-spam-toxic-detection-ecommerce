@@ -1,6 +1,7 @@
 """L1: contact evidence, tenant blacklist and whitelist handling (docs/03 §L1)."""
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
@@ -40,6 +41,39 @@ def _compile(pattern: str, is_regex: bool) -> re.Pattern | None:
         return re.compile(pattern if is_regex else re.escape(pattern))
     except re.error:
         return None
+
+
+def normalize_plain_pattern(pattern: str) -> str:
+    """Lowercase and clean a plain rule pattern, keeping Vietnamese diacritics."""
+    text = unicodedata.normalize("NFC", pattern).lower()
+    text = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _whole_term(pattern: str) -> re.Pattern[str]:
+    """Plain terms match whole tokens or phrases, never a substring of a longer word."""
+    return re.compile(rf"(?<!\w){re.escape(pattern)}(?!\w)")
+
+
+def _blacklist_hit(rule: RuleSpec, views: Views) -> bool:
+    if rule.is_regex:
+        pattern = _compile(rule.pattern, True)
+        if pattern is None:
+            return False
+        texts = (views.norm_text, views.norm_text_compact, views.accent_text)
+        return any(pattern.search(text) for text in texts)
+    plain = normalize_plain_pattern(rule.pattern)
+    if not plain:
+        return False
+    # A pattern with diacritics matches the accent-preserving view only, so `cặc`
+    # never hides `các`. A pattern without diacritics matches the folded views, so
+    # `cac` covers accented, unaccented and teen-code spellings.
+    if fold(plain) != plain:
+        texts = (views.accent_text,)
+    else:
+        texts = (views.norm_text, views.norm_text_compact)
+    pattern = _whole_term(plain)
+    return any(pattern.search(text) for text in texts)
 
 
 def digits_glued(text: str) -> str:
@@ -98,7 +132,7 @@ def contact_evidence(views: Views, rules: list[RuleSpec]) -> tuple[Evidence, lis
         (m.start(), m.end())
         for rule in rules
         if rule.kind == "whitelist_phrase"
-        for m in re.finditer(re.escape(fold(rule.pattern).strip()), views.norm_text)
+        for m in _whole_term(fold(rule.pattern).strip()).finditer(views.norm_text)
     ]
 
     removed = False
@@ -161,10 +195,7 @@ def blacklist_signals(views: Views, rules: list[RuleSpec]) -> list[Signal]:
     for rule in rules:
         if rule.kind != "blacklist":
             continue
-        pattern = _compile(rule.pattern, rule.is_regex)
-        if pattern is None:
-            continue
-        if any(pattern.search(text) for text in (views.norm_text, views.norm_text_compact)):
+        if _blacklist_hit(rule, views):
             severity = "HIDE" if rule.action == "hide" else "REVIEW"
             label = rule.label if rule.label in ("toxic", "spam") else None
             signals.append(

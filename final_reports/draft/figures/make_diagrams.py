@@ -146,20 +146,20 @@ def architecture() -> None:
 
     # Lane 4: worker process
     s.rect(80, 478, 620, 208, fill="#FDF0F5", stroke="#B5568B")
-    s.text(96, 499, "Worker process (python -m app.worker) — five asyncio loops",
+    s.text(96, 499, "Worker process — five asyncio loops",
            size=14, weight="bold")
     s.rect(94, 510, 592, 74, fill="#FFFFFF", stroke="#D391B3", rx=6, sw=1.1)
-    s.text(106, 529, "pipeline_loop — claim → L0 → memory/cache → L1 → L1.5 → L2 → decide() → persist per event",
+    s.text(106, 529, "Pipeline loop — claim → L0 → memory/cache → L1 → L1.5 → L2 → decision → persist per event",
            size=11.2)
     s.text(106, 547, "Cheap layers first (empty, override, cache, blacklist) · model batched (dynamic padding, fp16 on CUDA)",
            size=11.2)
     s.text(106, 565, "Model error → degraded mode (no scores) · failed events retried up to 3 attempts",
            size=11.5)
     loops = [
-        ("jobs_loop", ["dry-run (playground)", "CSV audit jobs"]),
-        ("poller_loop", ["poll store every", "15 s (default)"]),
-        ("actions_loop", ["outbox hide / restore;", "backoff 30 s → 1 h"]),
-        ("retention_loop", ["daily: null text after", "retention_days (90)"]),
+        ("Jobs loop", ["dry-run (playground)", "CSV audit jobs"]),
+        ("Poller loop", ["poll store every", "15 s (default)"]),
+        ("Actions loop", ["outbox hide / restore;", "retry backoff 30 s → 1 h"]),
+        ("Retention loop", ["daily: null text after", "90 days (default)"]),
     ]
     for i, (title, lines) in enumerate(loops):
         x = 94 + i * 150
@@ -169,7 +169,7 @@ def architecture() -> None:
         s.text(x + 9, 646, lines[1], size=11)
 
     s.path([(300, 450), (300, 478)], me="arrow")
-    s.text(308, 470, "claim batch (SKIP LOCKED)", size=11.5)
+    s.text(308, 470, "claim unlocked batch", size=11.5)
     s.path([(480, 478), (480, 450)], me="arrow")
     s.text(488, 470, "persist decision + action/signature (1 tx)", size=11.5)
 
@@ -284,14 +284,15 @@ TABLES = [
     ], None),
 ]
 
-# placement: (x, row) -- columns at x = 30, 340, 650 (COL = 260)
+# placement: (column, row) -- columns start at x = 30, 410 and 790 (COL = 260)
+COLUMN_X = (30, 410, 790)
 PLACE = {
-    "tenants": (340, 1),
-    "users": (30, 2), "api_keys": (340, 2), "channels": (650, 2),
-    "overrides": (30, 3), "events": (340, 3), "actions": (650, 3),
-    "feedback": (30, 4), "decisions": (340, 4), "audit_jobs": (650, 4),
-    "audit_log": (30, 5), "spam_signatures": (340, 5), "audit_items": (650, 5),
-    "rules": (650, 6),
+    "tenants": (1, 1),
+    "users": (0, 2), "api_keys": (1, 2), "channels": (2, 2),
+    "overrides": (0, 3), "events": (1, 3), "actions": (2, 3),
+    "feedback": (0, 4), "decisions": (1, 4), "audit_jobs": (2, 4),
+    "audit_log": (0, 5), "spam_signatures": (1, 5), "audit_items": (2, 5),
+    "rules": (2, 6),
 }
 
 
@@ -304,16 +305,20 @@ def erd() -> None:
     hmap = {name: card_h(cols, footer) for name, _, cols, footer in TABLES}
 
     ys = {1: 20, 2: 240}
-    for row in (3, 4, 5, 6):
-        prev = [n for n, (_, r) in PLACE.items() if r == row - 1]
-        ys[row] = max(ys[row - 1] + hmap[n] for n in prev) + 38
-    # row 2 is fixed at 240; verify row 3 spacing from row 2
-    ys[3] = max(ys[2] + hmap[n] for n, (_, r) in PLACE.items() if r == 2) + 46
+    ys[3] = max(ys[2] + hmap[n] for n, (_, r) in PLACE.items() if r == 2) + 56
+    ys[4] = max(ys[3] + hmap[n] for n, (_, r) in PLACE.items() if r == 3) + 96
+    ys[5] = max(ys[4] + hmap[n] for n, (_, r) in PLACE.items() if r == 4) + 46
+    ys[6] = max(ys[5] + hmap[n] for n, (_, r) in PLACE.items() if r == 5) + 46
 
-    pos = {name: (x, ys[row], COL, hmap[name]) for name, (x, row) in PLACE.items()}
-    H = max(y + h for x, y, w, h in pos.values()) + 70
-    W = 960
+    pos = {name: (COLUMN_X[col], ys[row], COL, hmap[name]) for name, (col, row) in PLACE.items()}
+    max_bottom = max(y + h for _, y, _, h in pos.values())
+    H = max_bottom + 112
+    W = 1120
     s = SVG(W, H)
+
+    TENANT = "#8FA1B8"
+    USER = "#5F7FBF"
+    FLOW = "#4B5563"
 
     def cx(name):
         x, y, w, h = pos[name]
@@ -346,63 +351,88 @@ def erd() -> None:
             bx, by = p[0] - 4 * ux, p[1] - 4 * uy
             s.path([(bx - 6 * px, by - 6 * py), (bx + 6 * px, by + 6 * py)], sw=1.5)
 
-    def link(pts, start=None, end=None):
-        s.path(pts)
+    def link(pts, start=None, end=None, color=FLOW, sw=1.4):
+        s.path(pts, color=color, sw=sw)
         if start:
             symbol(start, pts[0], pts[1])
         if end:
             symbol(end, pts[-1], pts[-2])
 
     # ---- relationship lines (drawn first, cards on top) ----
-    TRUNK_Y = 208
-    AXIS_L, AXIS_R = 315, 935
+    TRUNK_Y = 204
+    GAP_LEFT = (COLUMN_X[0] + COL + COLUMN_X[1]) / 2
+    GAP_RIGHT = (COLUMN_X[1] + COL + COLUMN_X[2]) / 2
+    SPINE_LEFT = 14
+    SPINE_RIGHT = W - 26
+    row3_bottom = max(ys[3] + hmap[n] for n, (_, r) in PLACE.items() if r == 3)
+    row4_top = ys[4]
+    AUX_ABOVE = row3_bottom + 26
+    AUX_BELOW = row4_top - 26
 
-    # tenants trunk and axes
-    s.path([bottom("tenants"), (cx("tenants"), TRUNK_Y)])
-    s.path([(cx("users"), TRUNK_Y), (AXIS_R, TRUNK_Y)])
+    # ---- 1. tenant ownership (light grey-blue) ----
+    s.path([bottom("tenants"), (cx("tenants"), TRUNK_Y)], color=TENANT, sw=1.3)
+    s.path([(cx("users"), TRUNK_Y), (SPINE_RIGHT, TRUNK_Y)], color=TENANT, sw=1.3)
     for t in ("users", "api_keys", "channels"):
-        link([(cx(t), TRUNK_Y), top(t)], start="one", end="crow")
+        link([(cx(t), TRUNK_Y), top(t)], start="one", end="crow", color=TENANT, sw=1.2)
 
+    # left tenant spine: column 1 from the right edge, column 2 from the left edge
     left_children = ["overrides", "events", "feedback", "decisions", "audit_log", "spam_signatures"]
-    right_children = ["actions", "audit_jobs", "rules"]
-    left_ys = [cy(t) for t in left_children]
-    right_ys = [cy(t) for t in right_children]
-    s.path([(AXIS_L, TRUNK_Y), (AXIS_L, max(left_ys))])
-    for t, y in zip(left_children, left_ys):
-        ex = pos[t][0] + (COL if pos[t][0] == 30 else 0)
-        link([(AXIS_L, y), (ex, y)], start="one", end="crow")
-    s.path([(AXIS_R, TRUNK_Y), (AXIS_R, max(right_ys))])
-    for t, y in zip(right_children, right_ys):
-        link([(AXIS_R, y), (pos[t][0] + COL, y)], start="one", end="crow")
+    s.path([(GAP_LEFT, TRUNK_Y), (GAP_LEFT, max(cy(t) for t in left_children))],
+           color=TENANT, sw=1.3)
+    for t in left_children:
+        edge = pos[t][0] + (COL if pos[t][0] == COLUMN_X[0] else 0)
+        link([(GAP_LEFT, cy(t)), (edge, cy(t))], start="one", end="crow", color=TENANT, sw=1.2)
 
-    # channels -> events, actions
-    gap = (bottom("channels")[1] + top("events")[1]) / 2
-    link([(700, bottom("channels")[1]), (700, gap), (540, gap), (540, top("events")[1])],
-         start="one", end="crow")
-    link([bottom("channels"), top("actions")], start="one", end="crow")
-    # events -> decisions, actions, feedback, spam_signatures
-    link([bottom("events"), top("decisions")], start="one", end="crow")
-    link([(pos["events"][0] + COL, 560), (pos["actions"][0], 560)], start="one", end="crow")
-    link([(400, bottom("events")[1]), (400, 718), (160, 718), top("feedback")],
-         start="one", end="crow")
-    sig_y = cy("spam_signatures")
-    link([(520, bottom("events")[1]), (520, 714), (625, 714), (625, sig_y),
-          (pos["spam_signatures"][0] + COL, sig_y)], start="one", end="crow")
-    # audit_jobs -> audit_items
-    link([bottom("audit_jobs"), top("audit_items")], start="one", end="crow")
-    # users -> overrides
-    link([bottom("users"), top("overrides")], start="one", end="crow")
-    # users -> feedback, audit_log, audit_jobs (left trunk at x=10)
-    USERS_TRUNK_X = 10
-    link([(30, 330), (USERS_TRUNK_X, 330)], start="one")
-    s.path([(USERS_TRUNK_X, 330), (USERS_TRUNK_X, cy("audit_log"))])
+    # right tenant spine along the outer right margin for column 3 tables
+    right_children = ["actions", "audit_jobs", "audit_items", "rules"]
+    s.path([(SPINE_RIGHT, TRUNK_Y), (SPINE_RIGHT, max(cy(t) for t in right_children))],
+           color=TENANT, sw=1.3)
+    for t in right_children:
+        edge = pos[t][0] + COL
+        link([(SPINE_RIGHT, cy(t)), (edge, cy(t))], start="one", end="crow", color=TENANT, sw=1.2)
+
+    # ---- 2. user references (muted blue) ----
+    link([bottom("users"), top("overrides")], start="one", end="crow", color=USER, sw=1.3)
+
+    # moderator / audit user references run along the outer left margin
+    s.path([(COLUMN_X[0], 320), (SPINE_LEFT, 320), (SPINE_LEFT, cy("audit_log"))],
+           color=USER, sw=1.3)
     for t in ("feedback", "audit_log"):
-        link([(USERS_TRUNK_X, cy(t)), (30, cy(t))], start="one", end="crow")
-    link([(USERS_TRUNK_X, 728), (cx("audit_jobs"), 728), top("audit_jobs")], end="crow")
+        link([(SPINE_LEFT, cy(t)), (COLUMN_X[0], cy(t))], start="one", end="crow",
+             color=USER, sw=1.3)
+    # users -> audit_jobs: dedicated corridor just above row 4
+    link([(SPINE_LEFT, AUX_BELOW), (cx("audit_jobs"), AUX_BELOW), top("audit_jobs")],
+         start="one", end="crow", color=USER, sw=1.3)
+
+    # ---- 3. workflow links across channel, event and audit tables (dark) ----
+    # channels -> events: through the right gap corridor above row 3
+    link([(COLUMN_X[2], 330), (GAP_RIGHT, 330), (GAP_RIGHT, 430),
+          (cx("events"), 430), top("events")],
+         start="one", end="crow", color=FLOW)
+    # channels -> actions (same column)
+    link([bottom("channels"), top("actions")], start="one", end="crow", color=FLOW)
+    # events -> decisions (same column)
+    link([bottom("events"), top("decisions")], start="one", end="crow", color=FLOW)
+    # events -> actions (horizontal across the gap)
+    link([(pos["events"][0] + COL, cy("actions")), (pos["actions"][0], cy("actions"))],
+         start="one", end="crow", color=FLOW)
+    # events -> feedback: dedicated corridor just below row 3
+    ev_x = pos["events"][0] + 90
+    link([(ev_x, bottom("events")[1]), (ev_x, AUX_ABOVE),
+          (cx("feedback"), AUX_ABOVE), top("feedback")],
+         start="one", end="crow", color=FLOW)
+    # events -> spam_signatures: down the right gap corridor into the right edge
+    sig_y = cy("spam_signatures")
+    link([(pos["events"][0] + COL, 640), (GAP_RIGHT, 640), (GAP_RIGHT, sig_y),
+          (pos["spam_signatures"][0] + COL, sig_y)],
+         start="one", end="crow", color=FLOW)
+    # audit_jobs -> audit_items (same column)
+    link([bottom("audit_jobs"), top("audit_items")], start="one", end="crow", color=FLOW)
 
     # ---- cards ----
-    for name, (x, row) in PLACE.items():
+    for name, (col, row) in PLACE.items():
         _, group, cols, footer = by_name[name]
+        x = COLUMN_X[col]
         y = ys[row]
         h = hmap[name]
         hfill, stroke = GROUPS[group]
@@ -426,13 +456,20 @@ def erd() -> None:
             s.text(x + 10, fy, footer, size=10.5, style="italic", fill="#6B7280")
 
     # ---- legend ----
-    s.text(30, H - 42,
+    s.text(30, H - 70,
            "PK primary key · FK foreign key · UQ unique · crow's foot = many side · bar = one side",
            size=12, fill="#4B5563")
-    s.text(30, H - 22,
+    s.text(30, H - 50,
            "Key columns only. All primary keys are UUIDs; all timestamps contain the time zone.",
            size=12, fill="#4B5563")
 
+    def swatch(x, y, color, label):
+        s.path([(x, y), (x + 26, y)], color=color, sw=1.8)
+        s.text(x + 32, y + 4, label, size=11, fill="#4B5563")
+
+    swatch(30, H - 24, TENANT, "tenant ownership")
+    swatch(222, H - 24, USER, "user reference")
+    swatch(392, H - 24, FLOW, "workflow link (channel, event, job)")
     save("erd", s.render(""))
 
 

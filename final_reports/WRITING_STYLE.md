@@ -87,3 +87,40 @@ without access to the source code.
 6. Are there no repository paths, no code blocks, no internal report names and no process diary text?
 7. Are targets that were missed, unmeasured items and assumptions stated plainly?
 8. Are the term forms, units and separators consistent across the chapter and the whole report?
+
+## 9. Lessons from the Chapter 4 review (apply to every chapter)
+
+These problems were found in a full draft of Chapter 4 and fixed. Check for them before a draft is shown to the author.
+
+### 9.1. Voice
+
+- Do not open every section with the same frame ("This section reports...", "This section describes..."). Vary the first sentence, or start with the point itself.
+- Do not write a paragraph as a run of short "The ..." sentences with no link between them (log style). Group the facts into a narrative: what was checked, what the result was, what it means.
+- Do not drop a definition of a term in the middle of a results paragraph. Define terms once, in Chapter 2 or 3, and only use them in Chapter 4.
+- Do not end a section with a slogan-like sentence or repeat the same sentence frame ("The gain is ... The gain is ...").
+- Do not open a chapter intro with a list of "This chapter reports... It also outlines..." sentences. State the content in one natural sentence.
+
+### 9.2. Presentation
+
+- Do not present a demonstration as a numbered how-to list in the imperative ("Seed the reviews. Check the storefront."). Describe the cycle in prose. Use a numbered list only for steps that were done and reported as steps, with a bold lead-in and one to three sentences per step.
+- A table column such as "What it shows" must not carry conclusions or claims that were not measured ("Every hide is reversible"). A table describes the case and the response; the judgement goes in the interpretation paragraph.
+- Cite each figure once before it appears, and interpret it once after. Do not reference panel (a) in one subsection and panel (b) in another before the figure is shown.
+- Do not repeat the same numbers, prices or comparisons in two sections. Put them once and cite the section from the second place.
+- When a section title promises an analysis (for example "Cost and resource use"), give the analysis or a clear placeholder; do not fill the section with numbers already shown earlier.
+- Split a dense section along one clear order: data, method, warning, result. A safety or robustness evaluation that was run separately belongs in its own subsection, not at the end of the setup subsection.
+- Do not restate a table in prose. One interpretation paragraph is enough.
+
+### 9.3. Wording and terms
+
+- Keep one name per concept across all chapters (for example "word-occlusion explanations" or "the explanation backlog limit"). Fix the term once in Chapter 3 and reuse it exactly.
+- Avoid vague pronouns ("It is met at both batch sizes") and imprecise claims ("reach a human through hide or review" when auto-hide is meant). Say what happens to the item.
+- Do not write a cause that is not a cause ("This gap comes from one run per model" when the point is that one run cannot support a conclusion).
+- Do not describe internal work in the report ("the audit report records the test and linter commands", a full changelog list of fixes). Report the result and the effect.
+- A comparative claim about competitors needs a source in the report (cite the comparison table in Chapter 2). Do not add a feature comparison that the table does not support.
+- Do not state a planned or future arrangement as a fact ("training uses a free GPU tier") without saying it is an assumption.
+- Do not leave code names, error codes, variable names, settings or keyboard shortcuts in backticks. Write them in words, or as plain text when a value or key is needed. Examples from Chapter 3: `pipeline_error` becomes "the error is recorded"; `degraded_no_model` becomes "the decision records that the model was unavailable"; `worker_busy` becomes "returns 504 when the worker is busy"; `mode_review_only` becomes "records that review-only mode caused the change"; and `J` and `K` become plain J and K. Examples from Chapter 5: `EXPLAIN_MAX_BACKLOG=50` becomes "the explanation backlog limit set to 50 in the deployment configuration"; and `neg_legit`, `rating` and `reports/eval_2026-12-18.md` become "no category for legitimate criticism and no rating column, so the main evaluation cannot measure safety on legitimate criticism on that split". API route tables may show routes as plain text without backticks and without a version prefix.
+
+### 9.4. Cross-chapter check
+
+- After changing a section number or completing a section, search the other chapters for references to it (section numbers, "still incomplete", "to be added") and update them in the same edit.
+- If Chapter 4 gains a business model, Chapter 5 must not say the business model is incomplete.

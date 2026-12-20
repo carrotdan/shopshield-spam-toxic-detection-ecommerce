@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="770" viewBox="0 0 1120 770">
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
 </defs>
-<rect x="0" y="0" width="1120" height="790" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1120" height="770" fill="#FFFFFF"/>
 <rect x="30" y="30" width="525" height="716" rx="8" fill="#F4FAF4" stroke="#4C9A5B" stroke-width="1.3"/>
 <text x="46" y="56" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">API process — 10 endpoint groups (FastAPI, /v1)</text>
 <text x="46" y="75" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">JWT for dashboard users; tenant API key for ingestion.</text>
@@ -70,7 +70,7 @@
 <text x="1062" y="303" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, moderator</text>
 <text x="1062" y="319" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/events</text>
 <rect x="606" y="346" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
-<text x="618" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Policy and rules</text>
+<text x="618" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Policy &amp; rules</text>
 <text x="618" y="381" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">mode, thresholds, guards, rules, preview</text>
 <text x="1062" y="366" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner</text>
 <text x="1062" y="382" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/policy</text>
@@ -91,7 +91,7 @@
 <text x="1062" y="571" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/integrations</text>
 <rect x="606" y="598" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
 <text x="618" y="616" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Team</text>
-<text x="618" y="633" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">users, add user, tenant creation</text>
+<text x="618" y="633" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#374151">owner: users; admin: tenants</text>
 <text x="1062" y="618" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" fill="#6B7280">owner, admin</text>
 <text x="1062" y="634" font-family="Helvetica, Arial, sans-serif" font-size="9.3" font-weight="normal" font-style="normal" text-anchor="end" fill="#9CA3AF">/team</text>
 <rect x="606" y="661" width="468" height="53" rx="6" fill="#FFFFFF" stroke="#7EA6D6" stroke-width="1.1"/>
@@ -103,5 +103,4 @@
 <path d="M 590,412 L 555,412" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <text x="572" y="378" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#6B7280">REST</text>
 <text x="572" y="428" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#6B7280">JSON</text>
-<text x="40" y="766" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#6B7280">The 12 router modules behind these 10 groups are: auth, events, queue, stats, policy, rules, channels, api_keys, users, tenants, audit and system.</text>
 </svg>

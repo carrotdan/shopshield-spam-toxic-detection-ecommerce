@@ -35,3 +35,23 @@ def test_simulate_reports_flips_for_a_stricter_policy(client, tenant, login):
     assert body["flips"] == {"REVIEW->APPROVE": 1}
     assert body["changed"] == 1
     assert body["counts"]["APPROVE"] == 1
+
+
+def test_policy_update_stores_low_rating_guard_parameters(client, tenant, login):
+    token = login(tenant.owner.email)
+    policy = client.get("/v1/policy", headers=bearer(token)).json()["policy"]
+    policy["protect_low_rating"] = {"enabled": True, "max_rating": 3, "toxic_hide_min": 0.97}
+
+    response = client.put("/v1/policy", headers=bearer(token), json=policy)
+    assert response.status_code == 200, response.text
+
+    stored = client.get("/v1/policy", headers=bearer(token)).json()["policy"]
+    assert stored["protect_low_rating"] == {
+        "enabled": True,
+        "max_rating": 3,
+        "toxic_hide_min": 0.97,
+    }
+
+    policy["protect_low_rating"]["toxic_hide_min"] = 1.5
+    bad = client.put("/v1/policy", headers=bearer(token), json=policy)
+    assert bad.status_code == 400

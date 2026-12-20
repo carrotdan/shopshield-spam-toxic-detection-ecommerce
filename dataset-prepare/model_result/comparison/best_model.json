@@ -1,0 +1,15 @@
+{
+  "selected_model": "InfoXLM-base",
+  "model_key": "infoxlm-base",
+  "selection_rule": "test_macro_f1 desc -> min_lang_macro_f1 desc -> toxic_f1 desc -> roc_auc_toxic desc -> train_runtime asc",
+  "test_macro_f1": 0.9517217692172507,
+  "test_toxic_f1": 0.9383828543594739,
+  "test_spam_f1": 0.9650606840750275,
+  "min_lang_macro_f1": 0.9278802333771476,
+  "per_language_macro_f1": {
+    "en": 0.9748643149897176,
+    "vi": 0.9278802333771476
+  },
+  "second_model": "XLM-RoBERTa-base",
+  "gap_to_second_macro_f1": 0.009597946919983946
+}

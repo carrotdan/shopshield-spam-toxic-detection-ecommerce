@@ -207,6 +207,99 @@ def test_blacklist_evaluates_all_matching_rules():
     assert {s.label for s in signals} == {"toxic", "spam"}
 
 
+def test_blacklist_accented_rule_hides_from_api_to_worker(client, tenant, login):
+    token = login(tenant.owner.email)
+    rule = {"kind": "blacklist", "pattern": "cặc", "action": "hide", "label": "toxic"}
+    assert client.post("/v1/rules", headers=bearer(token), json=rule).status_code == 201
+    ingest(client, tenant, "Hàng này là cặc, đừng mua", "p6b")
+    ingest(client, tenant, "Các bạn ơi, giao hàng nhanh", "p6c")
+
+    run_worker()
+
+    decisions, actions, _ = current_rows()
+    hidden = next(d for d in decisions if d.decision == "HIDE")
+    assert hidden.layer == "l1_rules"
+    assert hidden.labels == ["toxic"]
+    assert hidden.p_toxic is None
+    assert len(actions) == 1
+    approved = next(d for d in decisions if d.decision != "HIDE")
+    assert "blacklist_hit" not in {reason["code"] for reason in approved.reasons}
+
+
+def test_blacklist_accented_pattern_matches_accented_text_only():
+    from app.moderation.normalize import normalize
+    from app.moderation.rules import RuleSpec, blacklist_signals
+
+    rules = [
+        RuleSpec(kind="blacklist", pattern="cặc", action="hide", label="toxic"),
+        RuleSpec(kind="blacklist", pattern="lồn", action="hide", label="toxic"),
+        RuleSpec(kind="blacklist", pattern="địt mẹ mày", action="hide", label="toxic"),
+    ]
+    hits = blacklist_signals(normalize("Hàng này là cặc, lồn thật"), rules)
+    assert len(hits) == 2
+    assert {s.severity for s in hits} == {"HIDE"}
+    # Uppercase, NFC/NFD variants and letter padding still match.
+    assert blacklist_signals(normalize("ĐỊT MẸ MÀY"), rules)
+    assert blacklist_signals(normalize("c.ặ.c"), rules)
+    # Accent-folded collisions (các, lớn) must not match an accented pattern.
+    assert not blacklist_signals(normalize("Các bạn ơi, hàng lớn thật"), rules)
+
+
+def test_blacklist_unaccented_pattern_matches_accented_and_unaccented_text():
+    from app.moderation.normalize import normalize
+    from app.moderation.rules import RuleSpec, blacklist_signals
+
+    rules = [RuleSpec(kind="blacklist", pattern="cac", action="hide", label="toxic")]
+    assert blacklist_signals(normalize("Hàng này là cặc"), rules)
+    assert blacklist_signals(normalize("hang nay la c4c"), rules)
+    assert not blacklist_signals(normalize("hang nay la cacao"), rules)
+
+
+def test_blacklist_plain_pattern_requires_whole_tokens():
+    from app.moderation.normalize import normalize
+    from app.moderation.rules import RuleSpec, blacklist_signals
+
+    rules = [
+        RuleSpec(kind="blacklist", pattern="cặc", action="hide", label="toxic"),
+        RuleSpec(kind="blacklist", pattern="lon", action="hide", label="toxic"),
+    ]
+    assert not blacklist_signals(normalize("mua balon ve cho con"), rules)
+    assert not blacklist_signals(normalize("cặcbiệt"), rules)
+    assert blacklist_signals(normalize("mua balon, lon that"), rules)
+
+
+def test_blacklist_regex_matches_accented_text():
+    from app.moderation.normalize import normalize
+    from app.moderation.rules import RuleSpec, blacklist_signals
+
+    rules = [
+        RuleSpec(
+            kind="blacklist",
+            pattern=r"cặc|(?<!\w)lồn(?!\w)",
+            is_regex=True,
+            action="review",
+            label="toxic",
+        )
+    ]
+    assert blacklist_signals(normalize("Hàng này là cặc"), rules)
+    assert blacklist_signals(normalize("Hàng này là lồn"), rules)
+    assert not blacklist_signals(normalize("Các bạn ơi"), rules)
+
+
+def test_whitelist_phrase_requires_whole_phrase():
+    from app.moderation.normalize import normalize
+    from app.moderation.rules import RuleSpec, contact_evidence
+
+    full = [RuleSpec(kind="whitelist_phrase", pattern="liên hệ")]
+    partial = [RuleSpec(kind="whitelist_phrase", pattern="lien")]
+    ev_full, _ = contact_evidence(normalize("liên hệ shop để đặt hàng"), full)
+    assert ev_full.keyword is False
+    assert ev_full.whitelisted_contact is True
+    ev_partial, _ = contact_evidence(normalize("liên hệ shop để đặt hàng"), partial)
+    assert ev_partial.keyword is True
+    assert ev_partial.whitelisted_contact is False
+
+
 def test_whitelist_phone_requires_exact_match_not_substring():
     from app.moderation.normalize import normalize
     from app.moderation.rules import RuleSpec, contact_evidence

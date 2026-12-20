@@ -45,6 +45,7 @@ class Views:
     norm_hash: str
     norm_key: str
     is_empty: bool
+    accent_text: str = ""
 
 
 @dataclass(frozen=True)

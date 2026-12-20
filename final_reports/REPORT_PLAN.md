@@ -7,12 +7,12 @@
 
 ## 0. Confirmed information
 
-### Final model and M9 evidence (18 December 2026)
+### Final model and M9 evidence (updated 19 December 2026)
 
 - **Final model: InfoXLM-base** (`microsoft/infoxlm-base`, version `2026-12-18-infoxlm-base-v2`), chosen by `dataset-prepare/compare_models.py` from four models on the balanced unified test set (macro F1 0.9517, 0.0096 above the second model XLM-RoBERTa-base). Evidence: `dataset-prepare/model_result/FULL_RESULTS.md`, `comparison/comparison_report.md`, `summary.json`.
 - **Training data and selection** are now written in Chapter 3 section 3.6.5 (from `dataset-prepare/dataset_unified/report.md`, `manifest.json`, `infoxlm-base-v2.ipynb`, `history_infoxlm-base/training_history.json`, `model_result/`).
-- **M9 outputs for the final model:** `reports/eval_2026-12-18.md/.json`, `reports/errors_2026-12-18.csv` (100 rows), `reports/benchmark_2026-12-18.md` (512 texts, GPU), `reports/loadtest_2026-12-18.md` (20/50/100 req/s, GPU worker), `reports/LIMITATIONS.md`. The 2026-12-16/17 files belong to the earlier XLM-RoBERTa-base model and are kept as history.
-- **Chapter 3 and Chapter 4 drafts are updated to the final model and M9 numbers.**
+- **M9 outputs for the final model:** `reports/eval_2026-12-18.md/.json`, `reports/errors_2026-12-18.csv` (100 rows), `reports/benchmark_2026-12-19.md` (512 texts, GPU rerun), `reports/loadtest_2026-12-19.md` (20/50/100 req/s, GPU worker, `EXPLAIN_MAX_BACKLOG=50`), `reports/safety_gold_v2_2026-12-19.md/.json` (separate safety evaluation on legitimate criticism, vi/en), `reports/LIMITATIONS.md`. Earlier performance runs (`benchmark_2026-12-18.md`, `loadtest_2026-12-18.md`) and the XLM-RoBERTa outputs (`eval_2026-12-16.*`, `errors_2026-12-16.csv`, `benchmark_2026-12-17.md`, `loadtest_2026-12-18_xlm-roberta.md`) are kept as history.
+- **Chapter 3 and Chapter 4 drafts are updated to the final model and current M9 numbers.**
 
 | Field | Value |
 |---|---|
@@ -33,8 +33,9 @@
 | `specs/docs/01`–`08` | Problem, architecture, moderation pipeline, ML serving, data/API, integrations, dashboard, security/privacy | Ready |
 | `specs/docs/09`, `11` | Evaluation plan, demo script, report mapping, known limitations | Ready |
 | `reports/eval_2026-12-18.md` / `.json` | Precision/recall (model-only and system-level), PR-AUC, ECE, ablation, layer attribution, per-source for the final InfoXLM model | Ready (see warning in §4) |
-| `reports/benchmark_2026-12-18.md` | Throughput/latency of InfoXLM on GPU RTX 3050 Ti; dynamic padding vs one-by-one | Ready |
-| `reports/loadtest_2026-12-18.md` | Load test at 20/50/100 req/s, ingest latency, backlog, errors (final model, GPU worker) | Ready (see §4) |
+| `reports/safety_gold_v2_2026-12-19.md` / `.json` | Safety on legitimate criticism (false-hide and false-review rates with Wilson CI) under production and default policies for `vi` and `en` | Ready (separate v2 set) |
+| `reports/benchmark_2026-12-19.md` | Throughput/latency of InfoXLM on GPU RTX 3050 Ti; dynamic padding vs one-by-one (current rerun; 18 Dec kept as history) | Ready |
+| `reports/loadtest_2026-12-19.md` | Load test at 20/50/100 req/s, ingest latency, backlog, errors (final model, GPU worker, `EXPLAIN_MAX_BACKLOG=50`) | Ready (see §4) |
 | `reports/errors_2026-12-18.csv` | FP/FN error rows for analysis (100 rows) | Ready for analysis |
 | `reports/LIMITATIONS.md` | Known limitations from docs/11 and the final-model findings | Ready |
 | `dataset-prepare/` | Unified dataset, training notebooks, 4-model comparison, exported InfoXLM | Ready |
@@ -77,7 +78,7 @@ Principle: **write sections with strong evidence first; sections that need resea
 
 ### Phase 1 — Write now (no extra research needed)
 - **Chapter 3. Product Design and Development** — **Draft done** (`draft/03_product_design.md`). Screenshot placeholders remain for the author.
-- **Chapter 4 (technical part)** — **Draft done** (`draft/04_deployment_business.md`, sections 4.1–4.3). Business part (4.4) still waiting for the business-number decision.
+- **Chapter 4** — **Draft done and style-reviewed** (`draft/04_deployment_business.md`, sections 4.1–4.4, subsections 4.2.1–4.2.10). Business part uses option A: illustrative assumptions plus cited public prices. Placeholders remain for screenshots, the demo case study, the manual label check of the 100 error cases, pilot results and hosting cost. Lessons from the style review are in `WRITING_STYLE.md` §9.
 - **Chapter 5** — main results, limitations (from `specs/docs/11` + `known_issues` in `model_meta.json`), roadmap (from `specs/docs/01` P2, `specs/docs/10` M10).
 
 ### Phase 2 — Write after the research notes are approved
@@ -85,7 +86,7 @@ Principle: **write sections with strong evidence first; sections that need resea
 - **Chapter 1. Introduction** — write after Chapters 2–3 to align the narrative and reuse market data from Chapter 2.
 
 ### Phase 3 — Write after the business decision
-- **Chapter 4 (business part)** — Lean Startup / Business Model Canvas / Design Thinking, costs, revenue, user feedback (state that no real user feedback exists yet).
+- **Chapter 4 (business part)** — Done (Section 4.4). User feedback is stated as not collected yet, with the pilot plan.
 - **Business model proposal** in Chapter 1 (specific objectives): direction only, no invented figures.
 
 ### Phase 4 — Write last
@@ -111,8 +112,8 @@ Principle: **write sections with strong evidence first; sections that need resea
 | 3.4 MVP | `README.md`, `docs/DECISIONS.md`, `reports/review/CODE_AUDIT_M0_M8.md` | M0–M8 complete; core features and key value |
 | 4.1 Deployment results & demo | `infra/woo-demo/README.md`, screenshots, `specs/docs/11` demo script | Case study: WooCommerce hide/restore flow, audit CSV |
 | 4.2 Testing and user feedback | **No real user feedback** | State explicitly: no real user testing was conducted; list in limitations |
-| 4.3 Effectiveness analysis | `reports/eval_2026-12-18.md`, `benchmark_2026-12-18.md`, `loadtest_2026-12-18.md` | Auto-hide precision, catch rate, ablation, % resolved before model, latency, time saved (assumption `MANUAL_SECONDS_PER_ITEM = 10` stated openly) |
-| 4.4 Startup and commercialisation | `specs/docs/11` + `RESEARCH_NOTES.md` §4–§5 + business assumptions **[TO BE DECIDED]** | Lean Startup / BMC / Design Thinking; label all assumptions |
+| 4.3 Effectiveness analysis | `reports/eval_2026-12-18.md`, `benchmark_2026-12-19.md`, `loadtest_2026-12-19.md` | Auto-hide precision, catch rate, ablation, % resolved before model, latency, time saved (assumption `MANUAL_SECONDS_PER_ITEM = 10` stated openly) |
+| 4.4 Startup and commercialisation | `specs/docs/11` + `RESEARCH_NOTES.md` §4–§5 + business assumptions (option A chosen) | Lean Startup hypotheses, Business Model Canvas, assumed package prices; all assumptions labelled |
 | 5.1 Main results & innovation value | summary of Chapters 3–4 | |
 | 5.2 Limitations | `specs/docs/11` Limitations + `model_meta.json` known_issues + split mismatch + load test + no user feedback | State limitations directly |
 | 5.3 Recommendations & roadmap | `specs/docs/01` P2, `specs/docs/10` M10 | Semantic layer, local LLM resolver, ONNX/CPU, more adapters, independent evaluation |
@@ -120,7 +121,7 @@ Principle: **write sections with strong evidence first; sections that need resea
 ## 4. Two data warnings to handle before writing (do not ignore)
 
 1. **Split identifier warning in `reports/eval_2026-12-18.md`**: the test CSV has `split_id = v2-unified-balanced-seed42`, the same as the model's `data_split_id`. The report printed a WARNING and ran with `--allow-mismatch`. Decision for now: **do not re-evaluate**; disclose clearly in Chapter 4/5 and `reports/LIMITATIONS.md` that the evaluation is on the group-disjoint official test split of the same dataset build, that the shared identifier is a limitation, and that an independent re-evaluation is future work. Do not call these numbers a "production estimate".
-2. **Load test result (final model, 18 Dec 2026)**: at 20/50/100 req/s all events were accepted and processed with 0 errors; sustained throughput reached 66.2 ev/s at 100 req/s, with maximum backlog 43/248/311 events that drained afterwards. End-to-end p95 was 1,788.0 ms at 20 req/s, so the p95 ≤ 3,000 ms target is met at 20 req/s (p50 886.3 ms), but p95 was 7,144.8 ms at 50 req/s and 5,917.1 ms at 100 req/s, above the target. Report both the met and missed cases honestly, and keep the worker-profiling item open. The older 17 Dec load test belongs to the previous model.
+2. **Load test result (final model, 19 Dec 2026, `EXPLAIN_MAX_BACKLOG=50`)**: at 20/50/100 req/s all events were accepted and processed with 0 errors and 0 HTTP 429 responses; maximum backlog was 35/106/150 events; sustained throughput was 18.8/45.4/90.6 ev/s. End-to-end p95 was 1,654.7/1,948.6/1,367.0 ms (p50 781.0/1,232.2/851.0 ms), below the 3,000 ms target at all three rates. State the configuration honestly: the 50-event guard skips advisory occlusion explanations under high backlog without changing decisions or detection metrics, and the default 200 still misses the target at 50 and 100 req/s. Profiling is complete and identified synchronous occlusion explanations as the main worker cost; the older 18 Dec run with default 200 and the earlier XLM-RoBERTa load test are kept as history.
 
 ## 5. Proposed draft folder layout
 

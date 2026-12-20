@@ -1,0 +1,61 @@
+model_key,model,source,n,toxic_f1,spam_f1,macro_f1
+infoxlm-base,InfoXLM-base,AmazonReviews,431,,,
+infoxlm-base,InfoXLM-base,Deysi,715,,0.9972196478220575,0.9972196478220575
+infoxlm-base,InfoXLM-base,FakeReviews,1831,,0.9943238731218698,0.9943238731218698
+infoxlm-base,InfoXLM-base,Jigsaw,2688,0.9615952732644016,,0.9615952732644016
+infoxlm-base,InfoXLM-base,SMSSpam,220,,1.0,1.0
+infoxlm-base,InfoXLM-base,ShopeeReviews,277,,,
+infoxlm-base,InfoXLM-base,ShopeeReviewsUnaccented,138,,,
+infoxlm-base,InfoXLM-base,VOZ-HSD,1054,0.9947544110634239,,0.9947544110634239
+infoxlm-base,InfoXLM-base,ViCTSD,426,0.6070038910505835,,0.6070038910505835
+infoxlm-base,InfoXLM-base,ViHSD,1223,0.8839704896042924,,0.8839704896042924
+infoxlm-base,InfoXLM-base,ViHamLLM,312,,,
+infoxlm-base,InfoXLM-base,ViSFD,339,,,
+infoxlm-base,InfoXLM-base,ViSpamLLM,1254,,0.9963985594237695,0.9963985594237695
+infoxlm-base,InfoXLM-base,ViSpamReviews,1107,,0.8735632183908046,0.8735632183908046
+infoxlm-base,InfoXLM-base,vne_dataset,324,0.8571428571428571,,0.8571428571428571
+xlm-roberta-base,XLM-RoBERTa-base,AmazonReviews,431,,,
+xlm-roberta-base,XLM-RoBERTa-base,Deysi,715,,0.9981447124304267,0.9981447124304267
+xlm-roberta-base,XLM-RoBERTa-base,FakeReviews,1831,,0.994634473507713,0.994634473507713
+xlm-roberta-base,XLM-RoBERTa-base,Jigsaw,2688,0.9492753623188405,,0.9492753623188405
+xlm-roberta-base,XLM-RoBERTa-base,SMSSpam,220,,0.972972972972973,0.972972972972973
+xlm-roberta-base,XLM-RoBERTa-base,ShopeeReviews,277,,,
+xlm-roberta-base,XLM-RoBERTa-base,ShopeeReviewsUnaccented,138,,,
+xlm-roberta-base,XLM-RoBERTa-base,VOZ-HSD,1054,0.9952335557673975,,0.9952335557673975
+xlm-roberta-base,XLM-RoBERTa-base,ViCTSD,426,0.5,,0.5
+xlm-roberta-base,XLM-RoBERTa-base,ViHSD,1223,0.8654104979811574,,0.8654104979811574
+xlm-roberta-base,XLM-RoBERTa-base,ViHamLLM,312,,,
+xlm-roberta-base,XLM-RoBERTa-base,ViSFD,339,,,
+xlm-roberta-base,XLM-RoBERTa-base,ViSpamLLM,1254,,0.9968,0.9968
+xlm-roberta-base,XLM-RoBERTa-base,ViSpamReviews,1107,,0.8693221523410203,0.8693221523410203
+xlm-roberta-base,XLM-RoBERTa-base,vne_dataset,324,0.8339222614840989,,0.8339222614840989
+bert-base-multilingual-cased,mBERT,AmazonReviews,431,,,
+bert-base-multilingual-cased,mBERT,Deysi,715,,0.9934762348555453,0.9934762348555453
+bert-base-multilingual-cased,mBERT,FakeReviews,1831,,0.9936177359758145,0.9936177359758145
+bert-base-multilingual-cased,mBERT,Jigsaw,2688,0.9443499392466584,,0.9443499392466584
+bert-base-multilingual-cased,mBERT,SMSSpam,220,,0.9911504424778761,0.9911504424778761
+bert-base-multilingual-cased,mBERT,ShopeeReviews,277,,,
+bert-base-multilingual-cased,mBERT,ShopeeReviewsUnaccented,138,,,
+bert-base-multilingual-cased,mBERT,VOZ-HSD,1054,0.9937947494033412,,0.9937947494033412
+bert-base-multilingual-cased,mBERT,ViCTSD,426,0.5858585858585859,,0.5858585858585859
+bert-base-multilingual-cased,mBERT,ViHSD,1223,0.8655737704918033,,0.8655737704918033
+bert-base-multilingual-cased,mBERT,ViHamLLM,312,,,
+bert-base-multilingual-cased,mBERT,ViSFD,339,,,
+bert-base-multilingual-cased,mBERT,ViSpamLLM,1254,,0.9907444668008049,0.9907444668008049
+bert-base-multilingual-cased,mBERT,ViSpamReviews,1107,,0.8375819373634378,0.8375819373634378
+bert-base-multilingual-cased,mBERT,vne_dataset,324,0.8259385665529011,,0.8259385665529011
+distilbert-base-multilingual-cased,DistilBERT multilingual,AmazonReviews,431,,,
+distilbert-base-multilingual-cased,DistilBERT multilingual,Deysi,715,,0.9906542056074767,0.9906542056074767
+distilbert-base-multilingual-cased,DistilBERT multilingual,FakeReviews,1831,,0.9915909855364952,0.9915909855364952
+distilbert-base-multilingual-cased,DistilBERT multilingual,Jigsaw,2688,0.9350649350649352,,0.9350649350649352
+distilbert-base-multilingual-cased,DistilBERT multilingual,SMSSpam,220,,0.9734513274336283,0.9734513274336283
+distilbert-base-multilingual-cased,DistilBERT multilingual,ShopeeReviews,277,,,
+distilbert-base-multilingual-cased,DistilBERT multilingual,ShopeeReviewsUnaccented,138,,,
+distilbert-base-multilingual-cased,DistilBERT multilingual,VOZ-HSD,1054,0.9961904761904762,,0.9961904761904762
+distilbert-base-multilingual-cased,DistilBERT multilingual,ViCTSD,426,0.5223367697594501,,0.5223367697594501
+distilbert-base-multilingual-cased,DistilBERT multilingual,ViHSD,1223,0.8596256684491979,,0.8596256684491979
+distilbert-base-multilingual-cased,DistilBERT multilingual,ViHamLLM,312,,,
+distilbert-base-multilingual-cased,DistilBERT multilingual,ViSFD,339,,,
+distilbert-base-multilingual-cased,DistilBERT multilingual,ViSpamLLM,1254,,0.987075928917609,0.987075928917609
+distilbert-base-multilingual-cased,DistilBERT multilingual,ViSpamReviews,1107,,0.8142644873699851,0.8142644873699851
+distilbert-base-multilingual-cased,DistilBERT multilingual,vne_dataset,324,0.8156028368794326,,0.8156028368794326

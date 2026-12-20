@@ -4,7 +4,7 @@
 </defs>
 <rect x="0" y="0" width="1120" height="1030" fill="#FFFFFF"/>
 <rect x="70" y="36" width="330" height="54" rx="8" fill="#F5F7FA" stroke="#8C96A5" stroke-width="1.4"/>
-<text x="82" y="59" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Event claimed by pipeline_loop</text>
+<text x="82" y="59" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Event claimed by the pipeline loop</text>
 <text x="82" y="81" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">queued, or processing for more than 2 minutes</text>
 <rect x="70" y="126" width="330" height="86" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
 <text x="82" y="149" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">L0 — Normalise</text>
@@ -12,7 +12,7 @@
 <text x="82" y="188" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">rule text: folds diacritics, de-obfuscates, leet/teen-code</text>
 <text x="82" y="205" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">outputs: hashes, empty-text flag, two text views</text>
 <rect x="70" y="252" width="330" height="58" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
-<text x="82" y="275" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Moderator override for norm_hash?</text>
+<text x="82" y="275" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Moderator override for the normalised text?</text>
 <text x="82" y="297" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">keep or hide verdict saved by a moderator</text>
 <rect x="70" y="348" width="330" height="60" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
 <text x="82" y="371" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Exact-text cache hit?</text>
@@ -29,28 +29,28 @@
 <rect x="70" y="696" width="330" height="76" rx="8" fill="#FDF0F5" stroke="#B5568B" stroke-width="1.4"/>
 <text x="82" y="719" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">L2 — Model batch</text>
 <text x="82" y="741" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">InfoXLM-base on survivors · sub-batch 16 · fp16 on CUDA</text>
-<text x="82" y="758" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">calibrated p_toxic and p_spam; model error → no scores</text>
+<text x="82" y="758" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">calibrated toxic and spam scores; model error → none</text>
 <rect x="70" y="812" width="330" height="104" rx="8" fill="#EEF0FB" stroke="#5B6BB5" stroke-width="1.4"/>
-<text x="82" y="835" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">decide() — pure decision function</text>
+<text x="82" y="835" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Decision function — pure</text>
 <text x="82" y="857" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">policy thresholds adjusted by evidence, then floors</text>
-<text x="82" y="874" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">p ≥ hide → HIDE signal · p ≥ review → REVIEW signal</text>
+<text x="82" y="874" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">probability ≥ hide → HIDE signal · ≥ review → REVIEW signal</text>
 <text x="82" y="891" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">burst / near-dup upgrade · low-rating and review-only guards</text>
 <text x="82" y="908" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">result: decision, labels, reasons, thresholds, layer</text>
 <rect x="470" y="116" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
-<text x="482" y="137" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Text is empty → APPROVE · l0_empty</text>
+<text x="482" y="137" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Text is empty → APPROVE (L0)</text>
 <text x="482" y="155" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">the model is never called</text>
 <rect x="470" y="242" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
-<text x="482" y="263" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Override → APPROVE or HIDE · l1_memory</text>
+<text x="482" y="263" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Override → APPROVE or HIDE (L1 memory)</text>
 <text x="482" y="281" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">keep / hide result reused</text>
 <rect x="470" y="336" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
-<text x="482" y="357" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Cache hit → reuse stored decision · l1_memory</text>
+<text x="482" y="357" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Cache hit → reuse stored decision (L1 memory)</text>
 <text x="482" y="375" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">no rules and no model call</text>
 <rect x="470" y="436" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
-<text x="482" y="457" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Blacklist HIDE → HIDE · l1_rules</text>
+<text x="482" y="457" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Blacklist HIDE → HIDE (L1 rules)</text>
 <text x="482" y="475" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">skips near-dup and model</text>
 <rect x="470" y="566" width="330" height="55" rx="7" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1"/>
 <text x="482" y="587" font-family="Helvetica, Arial, sans-serif" font-size="11.2" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Model unavailable → no scores</text>
-<text x="482" y="605" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">phone/URL (if enabled) → REVIEW (degraded_no_model)</text>
+<text x="482" y="605" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">phone/URL (if enabled) → REVIEW in degraded mode</text>
 <path d="M 400,163 L 470,143" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <path d="M 400,281 L 470,269" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <path d="M 400,378 L 470,363" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
@@ -72,10 +72,10 @@
 <text x="842" y="340.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">or spam severity ≥ REVIEW</text>
 <text x="842" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937"></text>
 <text x="842" y="371.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">Guards:</text>
-<text x="842" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">low rating ≤ 2 with only model_toxic</text>
-<text x="842" y="402.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">and p_toxic &lt; 0.99 → REVIEW</text>
-<text x="842" y="418.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">mode review_only: HIDE → REVIEW</text>
-<text x="842" y="433.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">mode shadow: store only, no action</text>
+<text x="842" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">low rating ≤ 2 with only the toxic model signal</text>
+<text x="842" y="402.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">and toxic probability &lt; 0.99 → REVIEW</text>
+<text x="842" y="418.0" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">review-only mode: HIDE → REVIEW</text>
+<text x="842" y="433.5" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">shadow mode: stored only, no action</text>
 <rect x="830" y="478" width="272" height="132" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
 <text x="842" y="501" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Outputs</text>
 <text x="842" y="523" font-family="Helvetica, Arial, sans-serif" font-size="10.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">APPROVE: visible, no queue</text>
@@ -106,5 +106,5 @@
 <path d="M 235,540 L 235,580" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <path d="M 235,656 L 235,696" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <path d="M 235,772 L 235,812" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
-<text x="40" y="1005" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#6B7280">Shadow mode stores the decision with shadow = true and creates no external action. Review-only mode downgrades every HIDE to REVIEW.</text>
+<text x="40" y="1005" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#6B7280">Shadow mode stores the decision and creates no external action. Review-only mode downgrades every HIDE to REVIEW.</text>
 </svg>

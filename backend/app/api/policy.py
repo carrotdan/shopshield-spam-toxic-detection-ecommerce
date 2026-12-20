@@ -118,6 +118,7 @@ def _replay_decision(decision: Decision, rating: int | None, policy: dict) -> st
         norm_hash="",
         norm_key="",
         is_empty=False,
+        accent_text="",
     )
     result = decide(views, evidence, _replay_signals(decision.reasons), scores, rating, policy)
     return result.decision

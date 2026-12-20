@@ -19,8 +19,9 @@ Evaluation and performance evidence for the final model:
 - `reports/eval_2026-12-18.md` / `.json` — offline evaluation with the default policy
   (Vietnamese real rows: 4,888 items; model and system metrics, per-source table, ablation,
   layer attribution; carries the split-id warning).
-- `reports/benchmark_2026-12-18.md` — inference benchmark on the RTX 3050 Ti Laptop GPU.
-- `reports/loadtest_2026-12-18.md` — load test at 20, 50 and 100 req/s.
+- `reports/benchmark_2026-12-19.md` — inference benchmark on the RTX 3050 Ti Laptop GPU (earlier 18 Dec run kept at `reports/benchmark_2026-12-18.md`).
+- `reports/loadtest_2026-12-19.md` — load test at 20, 50 and 100 req/s with `EXPLAIN_MAX_BACKLOG=50`; all rates meet the 3,000 ms p95 target (18 Dec run with default 200 kept as history).
+- `reports/safety_gold_v2_2026-12-19.md` / `.json` — offline safety evaluation on legitimate criticism for `vi` and `en` under production and default policies (0/60 vi and 1/60 en false hides under production; 0/60 both under default; 95% CI reported).
 - `reports/errors_2026-12-18.csv` — worst false positives and false negatives for review.
 - `reports/LIMITATIONS.md` — known limitations (data, split, performance, product).
 

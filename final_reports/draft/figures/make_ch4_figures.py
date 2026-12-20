@@ -63,7 +63,7 @@ def load_eval() -> dict:
 
 
 def parse_benchmark() -> dict[tuple[int, str], dict[str, float]]:
-    text = (ROOT / "reports/benchmark_2026-12-18.md").read_text()
+    text = (ROOT / "reports/benchmark_2026-12-19.md").read_text()
     pattern = re.compile(
         r"^\s*(\d+)\s+(dynamic|one-by-one)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*$",
         re.M,
@@ -85,7 +85,7 @@ def parse_benchmark() -> dict[tuple[int, str], dict[str, float]]:
 
 
 def parse_loadtest() -> tuple[list[dict[str, float]], float]:
-    text = (ROOT / "reports/loadtest_2026-12-18.md").read_text()
+    text = (ROOT / "reports/loadtest_2026-12-19.md").read_text()
     rows: list[dict[str, float]] = []
     for line in text.splitlines():
         if not line.startswith("|"):
@@ -128,84 +128,76 @@ def save(fig: plt.Figure, name: str) -> None:
 
 def figure_3_15(summary: list[dict]) -> None:
     names = model_names(summary)
-    x = np.arange(3)
-    width = 0.19
-    metrics = [
-        ("test_macro_f1", "Macro F1"),
-        ("test_toxic_f1", "Toxic F1"),
-        ("test_spam_f1", "Spam F1"),
+    fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.4))
+    panels = [
+        (
+            axes[0],
+            [
+                ("test_macro_f1", "Macro F1"),
+                ("test_toxic_f1", "Toxic F1"),
+                ("test_spam_f1", "Spam F1"),
+            ],
+            "F1 score (axis starts at 0.85)",
+            "(a) Test metrics by model",
+        ),
+        (
+            axes[1],
+            [("macro_f1_en", "English"), ("macro_f1_vi", "Vietnamese")],
+            "Macro F1 (axis starts at 0.85)",
+            "(b) Macro F1 by language",
+        ),
     ]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 3.9))
-    handles = []
-    for i, key in enumerate(MODEL_ORDER):
-        row = next(item for item in summary if item["model_key"] == key)
-        positions = x + (i - 1.5) * width
-        values = [row[field] for field, _ in metrics]
-        bars = ax1.bar(
-            positions,
-            values,
-            width,
-            label=names[key],
-            color=MODEL_COLORS[key],
-            edgecolor="white",
-            linewidth=0.4,
-        )
-        for bar, value in zip(bars, values):
-            ax1.text(
-                bar.get_x() + bar.get_width() / 2,
-                value + 0.0012,
-                f"{value:.3f}",
-                ha="center",
-                va="bottom",
-                fontsize=7.2,
+    bar_width = 0.19
+    for ax, metrics, ylabel, title in panels:
+        x_pos = np.arange(len(metrics))
+        for i, key in enumerate(MODEL_ORDER):
+            row = next(item for item in summary if item["model_key"] == key)
+            values = [row[field] for field, _ in metrics]
+            positions = x_pos + (i - 1.5) * 0.20
+            ax.bar(
+                positions,
+                values,
+                width=bar_width,
+                color=MODEL_COLORS[key],
+                edgecolor="white",
+                linewidth=0.5,
+                label=names[key],
             )
-        handles.append(bars[0])
-    ax1.set_xticks(x)
-    ax1.set_xticklabels([label for _, label in metrics])
-    ax1.set_ylim(0.89, 0.976)
-    ax1.set_ylabel("F1 score")
-    ax1.set_title("(a) Test metrics by model")
+            for position, value in zip(positions, values):
+                ax.text(
+                    position,
+                    value + 0.002,
+                    f"{value:.4f}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=6.3,
+                    rotation=90,
+                    color="#374151",
+                )
+        ax.set_xticks(x_pos)
+        ax.set_xticklabels([label for _, label in metrics])
+        ax.set_xlim(-0.55, len(metrics) - 0.45)
+        ax.set_ylim(0.85, 1.0)
+        ticks = np.arange(0.85, 1.001, 0.01)
+        ax.set_yticks(ticks)
+        ax.set_yticklabels([f"{tick:.2f}" for tick in ticks])
+        ax.tick_params(axis="y", labelsize=6.8)
+        ax.set_ylabel(ylabel, fontsize=9.0)
+        ax.set_title(title)
+        ax.grid(axis="x", visible=False)
+        ax.grid(axis="y", alpha=0.2, linewidth=0.5, linestyle="--")
+        ax.set_axisbelow(True)
 
-    langs = [("macro_f1_en", "English"), ("macro_f1_vi", "Vietnamese")]
-    x_lang = np.arange(len(langs))
-    for i, key in enumerate(MODEL_ORDER):
-        row = next(item for item in summary if item["model_key"] == key)
-        positions = x_lang + (i - 1.5) * width
-        values = [row[field] for field, _ in langs]
-        bars = ax2.bar(
-            positions,
-            values,
-            width,
-            label=names[key],
-            color=MODEL_COLORS[key],
-            edgecolor="white",
-            linewidth=0.4,
-        )
-        for bar, value in zip(bars, values):
-            ax2.text(
-                bar.get_x() + bar.get_width() / 2,
-                value + 0.0012,
-                f"{value:.3f}",
-                ha="center",
-                va="bottom",
-                fontsize=7.2,
-            )
-    ax2.set_xticks(x_lang)
-    ax2.set_xticklabels([label for _, label in langs])
-    ax2.set_ylim(0.89, 0.986)
-    ax2.set_ylabel("Macro F1")
-    ax2.set_title("(b) Macro F1 by language")
-
-    labels = [names[key] for key in MODEL_ORDER]
+    handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(
         handles,
         labels,
         loc="lower center",
         ncol=4,
         frameon=False,
-        bbox_to_anchor=(0.5, -0.01),
+        bbox_to_anchor=(0.5, 0.01),
     )
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
     save(fig, "fig3_15_model_comparison.png")
 
 
@@ -213,7 +205,9 @@ def figure_3_16(summary: list[dict]) -> None:
     names = model_names(summary)
     fig, axes = plt.subplots(1, 3, figsize=(11.8, 3.55))
     handles = []
+    selected: dict[str, tuple[float, tuple[float, float], tuple[float, float]]] = {}
     for key in MODEL_ORDER:
+        row = next(item for item in summary if item["model_key"] == key)
         history = json.loads(
             (ROOT / f"dataset-prepare/model_result/history_{key}/training_history.json").read_text()
         )
@@ -249,6 +243,23 @@ def figure_3_16(summary: list[dict]) -> None:
             linewidth=1.7,
             label=names[key],
         )
+        epoch = float(row["best_epoch"])
+        best_loss = min(val_loss, key=lambda p: abs(p[0] - epoch))
+        best_f1 = min(val_f1, key=lambda p: abs(p[0] - epoch))
+        selected[key] = (epoch, best_loss, best_f1)
+
+    for key in MODEL_ORDER:
+        _, best_loss, best_f1 = selected[key]
+        for ax, point in ((axes[1], best_loss), (axes[2], best_f1)):
+            ax.scatter(
+                [point[0]],
+                [point[1]],
+                s=78,
+                facecolors="none",
+                edgecolors="#111827",
+                linewidths=1.0,
+                zorder=5,
+            )
 
     axes[0].set_title("(a) Training loss")
     axes[0].set_xlabel("Training step")
@@ -257,6 +268,15 @@ def figure_3_16(summary: list[dict]) -> None:
     axes[1].set_xlabel("Epoch")
     axes[1].set_ylabel("Validation loss")
     axes[1].set_xticks(range(1, 8))
+    axes[1].text(
+        0.02,
+        0.97,
+        "hollow ring = selected epoch",
+        transform=axes[1].transAxes,
+        fontsize=7.4,
+        color="#374151",
+        va="top",
+    )
     axes[2].set_title("(c) Validation macro F1")
     axes[2].set_xlabel("Epoch")
     axes[2].set_ylabel("Macro F1")
@@ -469,10 +489,11 @@ def figure_4_3(benchmark: dict, loadtest: list[dict], target_ms: float) -> None:
         edgecolor="white",
         linewidth=0.5,
     )
+    top = max(max(latency), target_ms) * 1.25
     for bar, value in zip(bars, latency):
         ax2.text(
             bar.get_x() + bar.get_width() / 2,
-            value + 180,
+            value + top * 0.03,
             f"{value:,.1f}",
             ha="center",
             va="bottom",
@@ -487,7 +508,7 @@ def figure_4_3(benchmark: dict, loadtest: list[dict], target_ms: float) -> None:
     )
     ax2.set_xticks(np.arange(len(rates)))
     ax2.set_xticklabels([f"{rate} req/s" for rate in rates])
-    ax2.set_ylim(0, 12000)
+    ax2.set_ylim(0, top)
     ax2.set_ylabel("End-to-end p95 latency (ms)")
     ax2.set_xlabel("Offered rate")
     ax2.set_title("(b) Load-test end-to-end p95 latency")

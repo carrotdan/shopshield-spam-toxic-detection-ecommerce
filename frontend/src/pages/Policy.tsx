@@ -85,7 +85,15 @@ export default function Policy() {
     },
   ]
 
-  const valid = draft.toxic.review <= draft.toxic.hide && draft.spam.review <= draft.spam.hide
+  const guard = draft.protect_low_rating
+  const guardValid =
+    Number.isInteger(guard.max_rating) &&
+    guard.max_rating >= 1 &&
+    guard.max_rating <= 5 &&
+    guard.toxic_hide_min >= 0.01 &&
+    guard.toxic_hide_min <= 1
+  const valid =
+    draft.toxic.review <= draft.toxic.hide && draft.spam.review <= draft.spam.hide && guardValid
 
   return (
     <div className="space-y-4">
@@ -159,20 +167,6 @@ export default function Policy() {
             <input
               type="checkbox"
               className="h-4 w-4 accent-indigo-600"
-              checked={draft.protect_low_rating.enabled}
-              onChange={(event) =>
-                setDraft({
-                  ...draft,
-                  protect_low_rating: { ...draft.protect_low_rating, enabled: event.target.checked },
-                })
-              }
-            />
-            Protect low-rating reviews from toxic auto-hide
-          </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              className="h-4 w-4 accent-indigo-600"
               checked={draft.burst.enabled}
               onChange={(event) =>
                 setDraft({ ...draft, burst: { ...draft.burst, enabled: event.target.checked } })
@@ -180,6 +174,77 @@ export default function Policy() {
             />
             Burst detection
           </label>
+        </div>
+
+        <div className="mt-4 rounded-md border border-slate-200 p-3">
+          <p className="text-sm font-medium text-slate-700">Low-rating guard</p>
+          <p className="mt-1 text-xs text-slate-500">
+            A HIDE that comes only from the toxic model is downgraded to REVIEW when the review
+            rating is at or below the maximum rating and the toxic probability is below the
+            minimum. Disable the guard to let the model hide low-rating reviews like any other
+            review.
+          </p>
+          <div className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                className="h-4 w-4 accent-indigo-600"
+                checked={guard.enabled}
+                onChange={(event) =>
+                  setDraft({
+                    ...draft,
+                    protect_low_rating: { ...guard, enabled: event.target.checked },
+                  })
+                }
+              />
+              Low-rating guard enabled
+            </label>
+            <label className="flex items-center gap-2">
+              Max rating
+              <select
+                className="rounded-md border border-slate-300 px-2 py-1"
+                value={guard.max_rating}
+                onChange={(event) =>
+                  setDraft({
+                    ...draft,
+                    protect_low_rating: { ...guard, max_rating: Number(event.target.value) },
+                  })
+                }
+              >
+                {[1, 2, 3, 4, 5].map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-2">
+              Toxic hide minimum
+              <input
+                type="number"
+                min={0.01}
+                max={1}
+                step={0.01}
+                className="w-24 rounded-md border border-slate-300 px-2 py-1"
+                value={guard.toxic_hide_min}
+                onChange={(event) =>
+                  setDraft({
+                    ...draft,
+                    protect_low_rating: {
+                      ...guard,
+                      toxic_hide_min: Number(event.target.value),
+                    },
+                  })
+                }
+              />
+            </label>
+          </div>
+          {!guardValid && (
+            <p className="mt-2 text-sm text-rose-600">
+              Max rating must be a whole number from 1 to 5 and toxic hide minimum must be between
+              0.01 and 1.
+            </p>
+          )}
         </div>
 
         <div className="mt-4 flex gap-2">
@@ -278,6 +343,13 @@ export default function Policy() {
             Add rule
           </Button>
         </div>
+        <p className="mb-3 text-xs text-slate-500">
+          Blacklist patterns match whole words or phrases. A pattern with Vietnamese diacritics
+          matches as typed (<span className="font-mono">cặc</span> hides “cặc”, not “các”); a
+          pattern without diacritics matches accented and unaccented forms (
+          <span className="font-mono">cac</span> hides “cặc”, “các” and “cac”). Regex rules run on
+          both the folded and the accented text.
+        </p>
         {rulesQuery.isPending ? (
           <Skeleton rows={3} />
         ) : (rulesQuery.data?.items.length ?? 0) === 0 ? (

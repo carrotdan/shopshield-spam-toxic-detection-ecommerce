@@ -53,6 +53,17 @@ def fold(text: str) -> str:
     return text.replace("đ", "d")
 
 
+def _accent_view(text: str) -> str:
+    """Lowercase and keep Vietnamese diacritics; undo letter padding and obfuscation.
+
+    Used by the blacklist for plain patterns that contain diacritics, so `cặc`
+    matches `Cặc` and `c.ặ.c` without also matching `các`.
+    """
+    lowered = unicodedata.normalize("NFC", text).lower()
+    joined = _join_obfuscated(lowered)
+    return _WS_RE.sub(" ", _collapse_repeats(joined, 1)).strip()
+
+
 def _join_obfuscated(text: str) -> str:
     text = _OBFUSCATED_SEPARATORS.sub(lambda m: re.sub(r"[.\-_*]", "", m.group(0)), text)
     return _OBFUSCATED_SPACED.sub(lambda m: re.sub(r"\s+", "", m.group(0)), text)
@@ -114,6 +125,7 @@ def build_views(raw: str, model_text: str | None = None) -> Views:
     folded = _deleet(folded)
     norm_text = _WS_RE.sub(" ", _apply_teencode(_collapse_repeats(folded, 2))).strip()
     compact = _WS_RE.sub(" ", _apply_teencode(_collapse_repeats(folded, 1))).strip()
+    accent_text = _accent_view(model_text)
     key = norm_key(norm_text)
 
     return Views(
@@ -121,6 +133,7 @@ def build_views(raw: str, model_text: str | None = None) -> Views:
         model_text=model_text,
         norm_text=norm_text,
         norm_text_compact=compact,
+        accent_text=accent_text,
         text_hash=_sha1(model_text.lower()),
         norm_hash=_sha1(key),
         norm_key=key,

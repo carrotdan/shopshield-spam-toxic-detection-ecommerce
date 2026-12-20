@@ -4,7 +4,7 @@
 </defs>
 <rect x="0" y="0" width="1100" height="850" fill="#FFFFFF"/>
 <rect x="30" y="24" width="1040" height="344" rx="8" fill="#F7FAF7" stroke="#7FB58B" stroke-width="1.2"/>
-<text x="44" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">A. Event queue — pipeline_loop</text>
+<text x="44" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">A. Event queue — pipeline loop</text>
 <rect x="70" y="96" width="170" height="64" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
 <text x="82" y="119" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">queued</text>
 <text x="82" y="141" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">waiting for a claim</text>
@@ -20,11 +20,11 @@
 <rect x="70" y="232" width="440" height="100" rx="8" fill="#F5F7FA" stroke="#8C96A5" stroke-width="1.4"/>
 <text x="82" y="255" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Model error inside a batch</text>
 <text x="82" y="277" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">a model error removes scores for all surviving events in the batch</text>
-<text x="82" y="294" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">phone/URL evidence → REVIEW (degraded_no_model); decisions still persisted</text>
+<text x="82" y="294" font-family="Helvetica, Arial, sans-serif" font-size="10.3" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">phone/URL evidence → REVIEW in degraded mode; decisions still persisted</text>
 <rect x="620" y="210" width="430" height="112" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
 <text x="632" y="233" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">Claim rule</text>
-<text x="632" y="255" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">queued, or processing with locked_at older than 2 minutes</text>
-<text x="632" y="272" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">oldest received_at first · FOR UPDATE SKIP LOCKED</text>
+<text x="632" y="255" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">queued, or processing for more than 2 minutes</text>
+<text x="632" y="272" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">oldest received first · rows locked by another worker are skipped</text>
 <text x="632" y="289" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">limit batch size 32 · idle sleep 200 ms</text>
 <path d="M 240,128 L 300,128" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <text x="270" y="118" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1f2937">claim batch</text>
@@ -40,10 +40,10 @@
 <text x="478" y="72" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">stale lock older than 2 min is reclaimed</text>
 <text x="44" y="356" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A worker crash leaves status processing; the lock timeout lets another worker claim the batch again.</text>
 <rect x="30" y="386" width="1040" height="236" rx="8" fill="#FFF9F5" stroke="#D98E2B" stroke-width="1.2"/>
-<text x="44" y="410" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">B. Action outbox — actions_loop</text>
+<text x="44" y="410" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">B. Action outbox — actions loop</text>
 <rect x="70" y="456" width="200" height="60" rx="8" fill="#E8F1FB" stroke="#4A7DBD" stroke-width="1.4"/>
 <text x="82" y="479" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">pending</text>
-<text x="82" y="501" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">next_attempt_at due</text>
+<text x="82" y="501" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">retry time reached</text>
 <rect x="420" y="456" width="240" height="60" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
 <text x="432" y="479" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">done</text>
 <text x="432" y="501" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">visibility updated on success</text>
@@ -54,18 +54,18 @@
 <rect x="296.3" y="467.5" width="97.4" height="15.5" fill="#FFFFFF"/>
 <text x="345" y="478" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">adapter succeeds</text>
 <path d="M 135,456 L 135,432 L 235,432 L 235,456" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
-<text x="248" y="436" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">retryable error and attempts &lt; 5: backoff 30 s, 2 min, 10 min, 1 h</text>
+<text x="248" y="436" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">retryable failure and attempts &lt; 5: backoff 30 s, 2 min, 10 min, 1 h</text>
 <path d="M 170,516 L 170,566 L 900,566 L 900,516" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="450.8" y="549.5" width="168.3" height="15.5" fill="#FFFFFF"/>
-<text x="535" y="560" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">final failure or attempts ≥ 5</text>
-<text x="44" y="602" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A pending hide cancelled by a matching keep override becomes done with last_error 'cancelled by moderator keep' before any store call.</text>
+<rect x="418.1" y="549.5" width="233.9" height="15.5" fill="#FFFFFF"/>
+<text x="535" y="560" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#374151">permanent failure or fifth failed attempt</text>
+<text x="44" y="602" font-family="Helvetica, Arial, sans-serif" font-size="10.4" font-weight="normal" font-style="normal" text-anchor="start" fill="#4B5563">A pending hide cancelled by a matching keep override becomes done with the error note 'cancelled by moderator keep' before any store call.</text>
 <rect x="30" y="642" width="1040" height="156" rx="8" fill="#F7F8FC" stroke="#8C96A5" stroke-width="1.2"/>
-<text x="44" y="666" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">C. Store channel health — poller_loop</text>
+<text x="44" y="666" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">C. Store channel health — poller loop</text>
 <rect x="70" y="692" width="220" height="58" rx="8" fill="#EAF4EA" stroke="#4C9A5B" stroke-width="1.4"/>
 <text x="82" y="715" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">channel active</text>
 <text x="82" y="737" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">polled every 15 s by default</text>
 <rect x="450" y="692" width="260" height="58" rx="8" fill="#FFF3E0" stroke="#D98E2B" stroke-width="1.4"/>
-<text x="462" y="715" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">channel paused (status error)</text>
+<text x="462" y="715" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1f2937">channel paused (error state)</text>
 <text x="462" y="737" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1f2937">automatic polling stops for this channel</text>
 <path d="M 290,721 L 450,721" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <rect x="309.4" y="704.7" width="121.2" height="14.3" fill="#FFFFFF"/>
